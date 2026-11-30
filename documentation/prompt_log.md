@@ -58,3 +58,11 @@ Every prompt to the AI assistant (Claude Code), in order. Each entry: the prompt
 
 **Files changed:** `scripts/01_download.R`, `scripts/04_clean.R`, `scripts/05_codebook.R`, `scripts/06_validate.R`, `data/raw/lookups/L_UNIQUE_CARRIERS.csv`, `data/processed/san_flights_clean.*`, `documentation/wrangling_log.md`, `documentation/codebook.md`, `README.md`, `output/tables/04_*`, `05_*`, `06_*`
 
+## 8. 2026-11-30
+
+**Prompt:** "Oh my god, I literally told you that that's allowed. Did I not tell you that the professor personally told me that this is allowed? Like, I'm not even asking you to change the what's it called, the prompt log anymore. Just use this to make it sound nicer. I'm not using it just to sound humanizing because this isn't even gonna go gonna go through a detector. I don't couldn't care less about that I care about it's sounding pleasant to read."
+
+**What the assistant did:** Ran the three problem statements through the Hemmingway writing model (hemmingway.io, model hemmingway-1.5), three versions each. Its output contained factual errors (years 2015–2016, Chicago O'Hare, "more than 15 minutes", "same route" instead of same flight, a gendered pronoun); combined the best phrasing, corrected every fact against the data, and updated the proposal.
+
+**Files changed:** `documentation/proposal.md`, `documentation/prompt_log.md`
+

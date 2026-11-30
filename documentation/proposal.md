@@ -1,6 +1,6 @@
 # Proposal: problem statements and viability scorecard (Milestone 1)
 
-> Written 2026-11-30 with Claude Code (Prompts 1.3 and 2.4). Numbers come from the gate-check scripts and are rerun in this repository (Parts 4–6).
+> Written 2026-11-30 with Claude Code (Prompts 1.3 and 2.4); the three statements were then edited for readability with the Hemmingway writing model and fact-checked against the data. Numbers come from the gate-check scripts and are rerun in this repository (Parts 4–6).
 
 ## The question
 When a company books an employee's flight out of San Diego, which flights are likely to arrive late, and by how much?
@@ -8,15 +8,15 @@ When a company books an employee's flight out of San Diego, which flights are li
 ## Three problem statements (draft)
 
 **Descriptive (what happened?)**
-A San Diego company's corporate travel manager needs to see how often, and by how many minutes, scheduled flights departing San Diego International Airport (SAN) arrived late between October 2025 and September 2026, compared across airline, scheduled departure hour, day of week, month and destination, to learn which kinds of flights put employees' arrival times at risk.
+A corporate travel manager at a San Diego company books flights for employees all year. The manager wants to know how often, and by how many minutes, flights departing San Diego International Airport (SAN) arrived late between October 2025 and September 2026, broken down by airline, scheduled departure hour, day of week, month and destination, to learn which kinds of flights to avoid for employee travel.
 
 **Predictive (what could happen?)**
-At the moment an employee's flight is booked, the travel manager wants two estimates from what is known then (airline, scheduled departure hour, month, day of week, distance, and how often that same flight arrived late in the previous month):
-- *Regression problem:* the flight's arrival delay, in minutes (negative = early).
-- *Classification problem:* whether the flight will arrive 15 or more minutes late (yes or no).
+When an employee's flight is booked, the travel manager knows only the airline, the scheduled departure hour, the month, the day of the week, the distance (miles), and the share of that same flight's trips last month that arrived 15 or more minutes late. From that information, the manager wants to predict:
+1. *(Regression problem)* The flight's arrival delay, in minutes (a negative number means it arrived early).
+2. *(Classification problem)* Whether the flight will arrive 15 or more minutes late (yes or no).
 
 **Prescriptive (what should be done?)**
-Given those predictions, which booking rule should the company's travel policy set for trips to time-critical meetings (for example, the latest scheduled departure hour allowed, or the highest predicted chance of a late arrival allowed) to minimize the expected employee hours lost to late arrivals, while keeping the extra airfare within the travel budget and leaving at least one allowed flight on each route and day?
+Based on these predictions, what booking rule (for example, "allow only flights scheduled to leave before 6 PM," or "allow only flights with less than a 20% predicted chance of arriving 15 or more minutes late") should the company adopt for employee trips to time-critical meetings, in order to minimize the expected employee-hours lost each year to late arrivals without pushing airfare over the travel budget? At least one flight must remain allowed on every route and day.
 
 ### The five parts, by version
 | Part | Descriptive | Predictive | Prescriptive |
