@@ -1,0 +1,19 @@
+# Raw BTS zips (~30 MB each, 13 files): re-downloaded by scripts/01_download.R, checksums in data/raw/bts/SHA256SUMS.txt
+data/raw/bts/*.zip
+# Scratch trials
+scratch/*
+!scratch/.gitkeep
+# OS / editor clutter
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+# Secrets
+.env
+*.key
+*.pem
+credentials*
+# renv library (lockfile is committed)
+renv/library/
+renv/staging/
