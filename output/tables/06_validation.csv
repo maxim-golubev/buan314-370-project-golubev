@@ -1,0 +1,19 @@
+test,pass
+"102,287 rows (SAN departures, Oct 2025 - Sep 2026)",TRUE
+Every row departs SAN,TRUE
+All flight dates are between 2025-10-01 and 2026-09-30,TRUE
+No duplicated flight (date + airline + flight number + destination),TRUE
+Status counts add up to the row count,TRUE
+ArrDelay is missing exactly for cancelled and diverted flights,TRUE
+ArrDel15 equals (ArrDelay >= 15) wherever ArrDelay is present,TRUE
+arr_late30 equals (ArrDelay >= 30) wherever ArrDelay is present,TRUE
+"ArrDelay was not capped (maximum is 1,613 minutes, as published)",TRUE
+dep_hour is between 0 and 23 and matches CRSDepTime,TRUE
+dep_block matches dep_hour,TRUE
+"12 months present, each with at least 6,500 flights",TRUE
+Every airline code has a name from the BTS lookup,TRUE
+prev_late15_share is between 0 and 1 where present,TRUE
+prev_trips is at least 5 where present,TRUE
+model_row = arrived and has a prior-month record,TRUE
+"65,812 model rows",TRUE
+Prior-month record matches a hand recomputation from the previous month (25 random rows),TRUE

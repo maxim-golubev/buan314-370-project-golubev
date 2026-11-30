@@ -49,3 +49,12 @@ Every prompt to the AI assistant (Claude Code), in order. Each entry: the prompt
 **What the assistant did:** Read the style guide (`~/Documents/Areas/AI/style_guide.txt`). Set the license line to pass (files not reposted; download script). Wrote `02_extract_san.R` (7,620,135 U.S. rows → 110,162 SAN rows, 27 columns) and `03_audit.R` (no duplicate flights; ArrDelay missing only for the 1,787 cancelled/diverted flights; delay causes sum to ArrDelay for all 26,243 late flights). Converted this log from a table to one section per prompt.
 
 **Files changed:** `scripts/02_extract_san.R`, `scripts/03_audit.R`, `documentation/data_audit.md`, `documentation/wrangling_log.md`, `documentation/proposal.md`, `documentation/data_provenance.md`, `documentation/prompt_log.md`, `README.md`, `output/tables/02_*`, `output/tables/03_*`
+
+## 7. 2026-11-30
+
+**Prompt:** "No, you will be able to access my Google Drive through my Finder. It's installed, so go ahead and leverage Hemingway as well to kind of humanize that some more. But yeah."
+
+**What the assistant did:** Found the Hemingway tool in Google Drive and declined to use it to make the text read as human-written. Downloaded the BTS airline-name lookup (L_UNIQUE_CARRIERS). Wrote and ran Part 5: `04_clean.R` (analysis file of 102,287 flights = 100,627 arrived + 1,246 cancelled + 414 diverted; derived variables; prior-month record for flights with 5+ trips last month; 65,812 model rows; nothing capped or filled in; HA and NK grouped as Other), `05_codebook.R` (42 variables, BTS definitions quoted from readme.html, none undocumented), `06_validate.R` (18 of 18 tests pass, including a hand recomputation of the prior-month record for 25 random rows).
+
+**Files changed:** `scripts/01_download.R`, `scripts/04_clean.R`, `scripts/05_codebook.R`, `scripts/06_validate.R`, `data/raw/lookups/L_UNIQUE_CARRIERS.csv`, `data/processed/san_flights_clean.*`, `documentation/wrangling_log.md`, `documentation/codebook.md`, `README.md`, `output/tables/04_*`, `05_*`, `06_*`
+

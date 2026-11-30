@@ -32,3 +32,13 @@ dir.create("output/tables", showWarnings = FALSE, recursive = TRUE)
 write.csv(record, "output/tables/download_record.csv", row.names = FALSE)
 if (!all(record$checksum_ok)) stop("Checksum mismatch: the publisher's file differs from the one recorded on 2026-11-30. See output/tables/download_record.csv.")
 cat("All", nrow(record), "files present and verified.\n")
+
+# BTS lookup table: airline codes -> airline names (L_UNIQUE_CARRIERS). Small; kept in the repository.
+lookup_url  <- "https://www.transtats.bts.gov/Download_Lookup.asp?Y11x72=Y_haVdhR_PNeeVRef"
+lookup_file <- "data/raw/lookups/L_UNIQUE_CARRIERS.csv"
+if (!file.exists(lookup_file)) {
+  dir.create(dirname(lookup_file), showWarnings = FALSE, recursive = TRUE)
+  download.file(lookup_url, lookup_file, mode = "wb", quiet = TRUE)
+  cat("Downloaded", lookup_file, "\n")
+}
+cat("Airline lookup:", lookup_file, " rows:", nrow(read.csv(lookup_file)), "\n")

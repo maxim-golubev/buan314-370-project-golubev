@@ -1,0 +1,43 @@
+variable,type,definition,source,role,values,missing_n
+Year,numeric,"BTS: ""Year""",BTS readme.html,Identifier / description,2025 to 2026,0
+Month,numeric,"BTS: ""Month""",BTS readme.html,Identifier / description,1 to 12,0
+DayofMonth,numeric,"BTS: ""Day of Month""",BTS readme.html,Identifier / description,1 to 31,0
+DayOfWeek,numeric,"BTS: ""Day of Week""",BTS readme.html,Identifier / description,1 to 7,0
+FlightDate,text,"BTS: ""Flight Date (yyyymmdd)""",BTS readme.html,Identifier / description,365 distinct,0
+Reporting_Airline,text,"BTS: ""Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years.""",BTS readme.html,Identifier / description,10 distinct,0
+Flight_Number_Reporting_Airline,numeric,"BTS: ""Flight Number""",BTS readme.html,Identifier / description,2 to 9903,0
+Tail_Number,text,"BTS: ""Tail Number""",BTS readme.html,Identifier / description,3797 distinct,130
+Origin,text,"BTS: ""Origin Airport""",BTS readme.html,Identifier / description,1 distinct,0
+Dest,text,"BTS: ""Destination Airport""",BTS readme.html,Identifier / description,68 distinct,0
+DestState,text,"BTS: ""Destination Airport, State Code""",BTS readme.html,Identifier / description,33 distinct,0
+CRSDepTime,text,"BTS: ""CRS Departure Time (local time: hhmm)""",BTS readme.html,Identifier / description,848 distinct,0
+DepTimeBlk,text,"BTS: ""CRS Departure Time Block, Hourly Intervals""",BTS readme.html,Identifier / description,17 distinct,0
+CRSArrTime,text,"BTS: ""CRS Arrival Time (local time: hhmm)""",BTS readme.html,Identifier / description,1070 distinct,0
+ArrTimeBlk,text,"BTS: ""CRS Arrival Time Block, Hourly Intervals""",BTS readme.html,Identifier / description,19 distinct,0
+CRSElapsedTime,numeric,"BTS: ""CRS Elapsed Time of Flight, in Minutes""",BTS readme.html,Candidate predictor (known at booking),55 to 401,0
+Distance,numeric,"BTS: ""Distance between airports (miles)""",BTS readme.html,Candidate predictor (known at booking),109 to 2676,0
+DepDelay,numeric,"BTS: ""Difference in minutes between scheduled and actual departure time. Early departures show negative numbers.""",BTS readme.html,Known only after departure: never a predictor,-28 to 1603,1178
+ArrDelay,numeric,"BTS: ""Difference in minutes between scheduled and actual arrival time. Early arrivals show negative numbers.""",BTS readme.html,Target (regression),-81 to 1613,1660
+ArrDel15,numeric,"BTS: ""Arrival Delay Indicator, 15 Minutes or More (1=Yes)""",BTS readme.html,Target (classification),0 to 1,1660
+Cancelled,numeric,"BTS: ""Cancelled Flight Indicator (1=Yes)""",BTS readme.html,Known only after departure: never a predictor,0 to 1,0
+Diverted,numeric,"BTS: ""Diverted Flight Indicator (1=Yes)""",BTS readme.html,Known only after departure: never a predictor,0 to 1,0
+CarrierDelay,numeric,"BTS: ""Carrier Delay, in Minutes""",BTS readme.html,Known only after departure: never a predictor,0 to 1603,77448
+WeatherDelay,numeric,"BTS: ""Weather Delay, in Minutes""",BTS readme.html,Known only after departure: never a predictor,0 to 1090,77448
+NASDelay,numeric,"BTS: ""National Air System Delay, in Minutes""",BTS readme.html,Known only after departure: never a predictor,0 to 1059,77448
+SecurityDelay,numeric,"BTS: ""Security Delay, in Minutes""",BTS readme.html,Known only after departure: never a predictor,0 to 154,77448
+LateAircraftDelay,numeric,"BTS: ""Late Aircraft Delay, in Minutes""",BTS readme.html,Known only after departure: never a predictor,0 to 1442,77448
+prev_trips,numeric,Number of trips the same flight (airline + flight number + destination) made in the previous calendar month with an arrival recorded; only kept when 5 or more,04_clean.R,Flag / record size,5 to 31,35385
+prev_late15_share,numeric,Share of those previous-month trips that arrived 15+ minutes late (0 to 1). Missing when the flight had fewer than 5 such trips,04_clean.R,Candidate predictor (known at booking),0 to 1,35385
+prev_mean_delay,numeric,Mean ArrDelay (minutes) of those previous-month trips. Missing under the same rule,04_clean.R,Candidate predictor (known at booking),-38.73 to 136,35385
+airline_name,text,"Airline name for Reporting_Airline, from the BTS lookup table L_UNIQUE_CARRIERS (data/raw/lookups/)",04_clean.R,Identifier / description,10 distinct,0
+flight_date,date,FlightDate as a date (yyyy-mm-dd),04_clean.R,Identifier / description,2025-10-01 to 2026-09-30,0
+dep_hour,numeric,"Hour of the scheduled departure, 0-23, from the first two digits of CRSDepTime (local time)",04_clean.R,Candidate predictor (known at booking),6 to 22,0
+dep_block,category,"Scheduled departure hour grouped: Morning (6-9 AM), Midday (10 AM-1 PM), Afternoon (2-5 PM), Evening (6-8 PM), Night (9-10 PM)",04_clean.R,Candidate predictor (known at booking),Morning (6-9 AM); Midday (10 AM-1 PM); Afternoon (2-5 PM); Evening (6-8 PM); Night (9-10 PM),0
+weekday,category,"DayOfWeek as a label, Mon (1) to Sun (7)",04_clean.R,Candidate predictor (known at booking),Mon; Tue; Wed; Thu; Fri; Sat; Sun,0
+weekend,numeric,"1 if the flight is scheduled on Saturday or Sunday, else 0",04_clean.R,Candidate predictor (known at booking),0 to 1,0
+month_label,category,"Month of the flight as a label, Oct 2025 to Sep 2026",04_clean.R,Candidate predictor (known at booking),Oct 2025; Nov 2025; Dec 2025; Jan 2026; Feb 2026; Mar 2026; Apr 2026; May 2026; Jun 2026; Jul 2026; Aug 2026; Sep 2026,0
+airline_group,text,"Reporting_Airline, with airlines that have fewer than 1,000 flights in the period (HA, NK) grouped as Other",04_clean.R,Candidate predictor (known at booking),9 distinct,0
+status,category,"Arrived, Cancelled (Cancelled = 1) or Diverted (Diverted = 1)",04_clean.R,Known only after departure: never a predictor,Arrived; Cancelled; Diverted,0
+arr_late30,numeric,"1 if ArrDelay is 30 minutes or more, 0 if less; missing when ArrDelay is missing. Sensitivity check for ArrDel15",04_clean.R,Sensitivity check (30-minute version of ArrDel15),0 to 1,1660
+has_prev_record,numeric,"1 if prev_late15_share is present, else 0",04_clean.R,Flag / record size,0 to 1,0
+model_row,numeric,1 if status is Arrived and has_prev_record is 1: the rows used by both models,04_clean.R,Flag / record size,0 to 1,0
