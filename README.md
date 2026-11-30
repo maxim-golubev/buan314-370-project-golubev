@@ -21,7 +21,7 @@ _To come (Part 9): one master script regenerates every number and figure from th
 ## Scripts
 | # | Script | What it does | Reads | Writes |
 |---|---|---|---|---|
-| | _to come_ | | | |
+| 1 | `scripts/01_download.R` | Downloads the 13 monthly BTS files and checks their SHA-256 checksums | `data/raw/bts/SHA256SUMS.txt` | `data/raw/bts/*.zip`, `output/tables/download_record.csv` |
 
 ## Documentation
 `documentation/`: proposal, data provenance, data audit, codebook, wrangling log, prompt log, postmortem.
