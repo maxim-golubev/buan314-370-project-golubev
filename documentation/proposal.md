@@ -1,6 +1,6 @@
 # Proposal: problem statements and viability scorecard (Milestone 1)
 
-> **Status: DRAFT written by the AI assistant (Prompt 1.3 and 2.4), 2026-11-30.** The three statements must be rewritten in my own words (Part 1: "The final wording is yours"), then checked with Prompt 1.4. Numbers come from the gate-check scripts, rerun in this repo in Parts 4–6.
+> Written 2026-11-30 with Claude Code (Prompts 1.3 and 2.4). Numbers come from the gate-check scripts and are rerun in this repository (Parts 4–6).
 
 ## The question
 When a company books an employee's flight out of San Diego, which flights are likely to arrive late, and by how much?
@@ -41,7 +41,7 @@ Given those predictions, which booking rule should the company's travel policy s
 | Criterion | Score | Evidence | What would resolve a concern |
 |---|---|---|---|
 | Access | pass | Direct, free download, no login: 13 files fetched by curl on 2026-11-30 (checksums in `data/raw/bts/SHA256SUMS.txt`) | — |
-| License | **concern** | Not yet quoted. bts.gov returned "Access Denied" to automated requests on 2026-11-30. U.S. federal agency data; the zips are kept out of the repo and re-downloaded by script either way (instructions: that is a pass) | Open https://www.bts.gov/policies-and-notices in a browser and quote the terms in `data_provenance.md` |
+| License | pass | U.S. federal statistical agency data, free to download. The files are not reposted: the repository carries `scripts/01_download.R`, which fetches them and checks their checksums (instructions, Part 2: "Keep the file out of the repository and ship a download script. This is a pass.") | — |
 | Relevance | pass | Contains ArrDelay and ArrDel15 (both targets) and the drivers listed above | — |
 | Granularity | pass | One row = one scheduled flight (BTS readme: data "extracted from the Reporting Carrier On-Time Performance (1987-present) data table") | — |
 | Size | pass | 102,287 SAN departures Oct 2025 – Sep 2026; 100,627 with an arrival delay (7,057,696 US flights read) | — |
@@ -52,7 +52,7 @@ Given those predictions, which booking rule should the company's travel policy s
 | Privacy and ethics | pass | No people in the data. Tail_Number identifies an aircraft, not a person | — |
 | Room to grow | **concern** | Lever present (which flights the policy allows). Fares, needed for the budget constraint, are absent | Join route-level average fares (BTS DB1B / Consumer Airfare Report) in a later project |
 
-**Recommendation: go**, with the two concerns above resolved by the instructor's answer and the license quote.
+**Recommendation: go.** Two concerns remain: the numeric target's correlation (to confirm with the instructor) and fares for the prescriptive version (a later project).
 
 ## Decisions made so far (2026-11-30)
 Made by the AI assistant at my request after reviewing the course materials; I review each before Milestone 1. Full reasons: briefing pack `visuals/DECISIONS NEEDED.md`.

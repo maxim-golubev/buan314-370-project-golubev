@@ -22,6 +22,8 @@ _To come (Part 9): one master script regenerates every number and figure from th
 | # | Script | What it does | Reads | Writes |
 |---|---|---|---|---|
 | 1 | `scripts/01_download.R` | Downloads the 13 monthly BTS files and checks their SHA-256 checksums | `data/raw/bts/SHA256SUMS.txt` | `data/raw/bts/*.zip`, `output/tables/download_record.csv` |
+| 2 | `scripts/02_extract_san.R` | Keeps the flights departing SAN and 27 of the 110 columns | `data/raw/bts/*.zip` | `data/processed/02_san_extract.csv`, `output/tables/02_extract_counts.csv` |
+| 3 | `scripts/03_audit.R` | Describes every column and runs consistency checks before cleaning; changes nothing | `data/processed/02_san_extract.csv` | `documentation/data_audit.md`, `output/tables/03_audit_*.csv` |
 
 ## Documentation
 `documentation/`: proposal, data provenance, data audit, codebook, wrangling log, prompt log, postmortem.

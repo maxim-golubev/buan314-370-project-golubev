@@ -1,0 +1,16 @@
+check,value
+Rows,110162
+Rows Sep 2025 (prior-month history only),7875
+Rows Oct 2025 - Sep 2026 (analysis window),102287
+Duplicated keys (date + airline + flight number + destination): key groups,0
+Duplicated keys: rows involved,0
+Cancelled,1354
+Diverted,433
+Cancelled or diverted rows with ArrDelay present,0
+Rows not cancelled/diverted with ArrDelay missing,0
+ArrDel15 disagrees with ArrDelay >= 15,0
+Late flights whose five delay causes sum to ArrDelay,26243
+Late flights checked for cause sum,26243
+CRSDepTime values not 4-digit hhmm,0
+Distinct airlines,11
+Distinct destinations,69

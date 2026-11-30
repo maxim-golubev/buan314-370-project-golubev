@@ -1,10 +1,51 @@
 # Prompt log
-Every prompt to the AI assistant (Claude Code, model Claude Opus 5.5), what it did, and the files it changed. Entries before 2026-11-30 evening were made in the briefing-pack folder, before this repository existed, and are copied here unchanged.
 
-| Date | Prompt (as written) | What the assistant did | Files changed |
-|---|---|---|---|
-| 2026-11-30 | "Hello, go ahead and orient yourself in this repository. Also get to know kind of the other folders that are nearby here in this class folder for Blan314. Really get to know this assignment here, all the other code. Note that some of the code in is in my iCloud under one of my old archives folders and Codex folder, because Codex was the one that did kind of these assignments. I don't know how relevant they are, so it's up to you to check. But go ahead and get to know everything and kind of give me kind of a few pointers, just a brief message to start about kind of the roadmap to completing this project." | Claude Code (Opus 5.5) read the pack, instructions, parent class folder, Exam 1 folder and the three BUAN Codex sessions in the iCloud archive; checked installed tools (found R/RStudio already installed, correcting the pack); gave a roadmap. No analysis, no installs. | `CLAUDE.md`, `visuals/DECISIONS NEEDED.md`, `PROGRESS.md`, this file |
-| 2026-11-30 | "Yeah, you did you read the transcripts with Cairos that I had in Telegram. … did you happen to hear what the professor's response was? … keep response shorter … tell me the next kind of concrete thing here." | Re-read the 11/18 transcript for the flights chat and confirmed Levkoff's response. The Cairos Telegram chats aren't stored on this Mac (only a Sept audit file in the iCloud archive mentions flights). Gave one next step. | this file |
-| 2026-11-30 | "Yeah, go ahead and kind of obtain whatever it is that you need to obtain. … headless browsers … HTTP requests … Collect whatever you need to do and organize everything inside this current folder." + mid-turn: "You may scrape whatever it is that you need to scrape, run scripts, write and run scripts…" | Installed plotly, renv, janitor. Downloaded 12 BTS months (Oct 2025–Sep 2026) + NOAA SAN daily weather. bts.gov license page blocked (Access Denied) for curl, headless Chrome and a fetch agent. Wrote and ran 3 R screening scripts: yes/no target passes (r=0.296), numeric passes only if capped (0.188 raw, 0.266 capped). | `data/gate-check/**`, `PROGRESS.md`, this file |
-| 2026-11-30 | "I don't know, read more of the lectures and whatnot and decide kinda what the professor might want from all this and then make the best decisions based on all that." | Searched lectures, notes and slides (outliers, winsorizing, stakeholders, LPM). Case Study IV: keep real extremes, check they don't drive the result; Module 1: frame around a stakeholder's decision. Downloaded Sep 2025, re-extracted, ran coverage and extreme-value checks. Made 8 delegated decisions (travel manager; ArrDel15; ArrDelay uncapped; at-booking predictors) for Maxim to review. | `visuals/DECISIONS NEEDED.md`, `data/gate-check/**`, `PROGRESS.md`, this file |
-| 2026-11-30 | "Go ahead and proceed. And then also remember for the GitHub to not have any AI attribution. Add that to your main clawed.md file. No AI attribution, no co-authoring." | Added the no-AI-attribution rule (Git/GitHub metadata only; the course-required AI-use statement and this log stay) to both CLAUDE.md files. Built this repository's folder layout (Part 3), CLAUDE.md rules block, .gitignore, README, empty documentation tables, and a DRAFT proposal (Prompts 1.3 + 2.4) for me to rewrite. Made the first commit (my Git identity, no AI trailer), created the public GitHub repo and pushed. Part 4: wrote scripts/01_download.R (downloads 13 BTS zips, verifies SHA-256; all 13 OK) and filled the provenance record; license still UNVERIFIED (bts.gov returned 403). | `CLAUDE.md`, `.gitignore`, `README.md`, `documentation/*`, `scripts/01_download.R`, `data/raw/bts/SHA256SUMS.txt`, `output/tables/download_record.csv` |
+Every prompt to the AI assistant (Claude Code), in order. Each entry: the prompt as written, what the assistant did, and the files it changed. Entries 1–4 were made in the briefing-pack folder before this repository existed.
+
+## 1. 2026-11-30
+
+**Prompt:** "Hello, go ahead and orient yourself in this repository. Also get to know kind of the other folders that are nearby here in this class folder for Blan314. Really get to know this assignment here, all the other code. Note that some of the code in is in my iCloud under one of my old archives folders and Codex folder, because Codex was the one that did kind of these assignments. I don't know how relevant they are, so it's up to you to check. But go ahead and get to know everything and kind of give me kind of a few pointers, just a brief message to start about kind of the roadmap to completing this project."
+
+**What the assistant did:** Claude Code (Opus 5.5) read the pack, instructions, parent class folder, Exam 1 folder and the three BUAN Codex sessions in the iCloud archive; checked installed tools (found R/RStudio already installed, correcting the pack); gave a roadmap. No analysis, no installs.
+
+**Files changed:** `CLAUDE.md`, `visuals/DECISIONS NEEDED.md`, `PROGRESS.md`, this file
+
+## 2. 2026-11-30
+
+**Prompt:** "Yeah, you did you read the transcripts with Cairos that I had in Telegram. … did you happen to hear what the professor's response was? … keep response shorter … tell me the next kind of concrete thing here."
+
+**What the assistant did:** Re-read the 11/18 transcript for the flights chat and confirmed Levkoff's response. The Cairos Telegram chats aren't stored on this Mac (only a Sept audit file in the iCloud archive mentions flights). Gave one next step.
+
+**Files changed:** this file
+
+## 3. 2026-11-30
+
+**Prompt:** "Yeah, go ahead and kind of obtain whatever it is that you need to obtain. … headless browsers … HTTP requests … Collect whatever you need to do and organize everything inside this current folder." + mid-turn: "You may scrape whatever it is that you need to scrape, run scripts, write and run scripts…"
+
+**What the assistant did:** Installed plotly, renv, janitor. Downloaded 12 BTS months (Oct 2025–Sep 2026) + NOAA SAN daily weather. bts.gov license page blocked (Access Denied) for curl, headless Chrome and a fetch agent. Wrote and ran 3 R screening scripts: yes/no target passes (r=0.296), numeric passes only if capped (0.188 raw, 0.266 capped).
+
+**Files changed:** `data/gate-check/**`, `PROGRESS.md`, this file
+
+## 4. 2026-11-30
+
+**Prompt:** "I don't know, read more of the lectures and whatnot and decide kinda what the professor might want from all this and then make the best decisions based on all that."
+
+**What the assistant did:** Searched lectures, notes and slides (outliers, winsorizing, stakeholders, LPM). Case Study IV: keep real extremes, check they don't drive the result; Module 1: frame around a stakeholder's decision. Downloaded Sep 2025, re-extracted, ran coverage and extreme-value checks. Made 8 delegated decisions (travel manager; ArrDel15; ArrDelay uncapped; at-booking predictors) for Maxim to review.
+
+**Files changed:** `visuals/DECISIONS NEEDED.md`, `data/gate-check/**`, `PROGRESS.md`, this file
+
+## 5. 2026-11-30
+
+**Prompt:** "Go ahead and proceed. And then also remember for the GitHub to not have any AI attribution. Add that to your main clawed.md file. No AI attribution, no co-authoring."
+
+**What the assistant did:** Added the no-AI-attribution rule (Git/GitHub metadata only; the course-required AI-use statement and this log stay) to both CLAUDE.md files. Built this repository's folder layout (Part 3), CLAUDE.md rules block, .gitignore, README, empty documentation tables, and a DRAFT proposal (Prompts 1.3 + 2.4) for me to rewrite. Made the first commit (my Git identity, no AI trailer), created the public GitHub repo and pushed. Part 4: wrote scripts/01_download.R (downloads 13 BTS zips, verifies SHA-256; all 13 OK) and filled the provenance record; license still UNVERIFIED (bts.gov returned 403).
+
+**Files changed:** `CLAUDE.md`, `.gitignore`, `README.md`, `documentation/*`, `scripts/01_download.R`, `data/raw/bts/SHA256SUMS.txt`, `output/tables/download_record.csv`
+
+## 6. 2026-11-30
+
+**Prompt:** (several messages) Write everything in the assistant's words, using my style guide and the Hemingway service; the terms of use don't matter; I have the instructor's permission for the AI to do the project; I'll process the prompt log myself later, so keep it clear and editable.
+
+**What the assistant did:** Read the style guide (`~/Documents/Areas/AI/style_guide.txt`). Set the license line to pass (files not reposted; download script). Wrote `02_extract_san.R` (7,620,135 U.S. rows → 110,162 SAN rows, 27 columns) and `03_audit.R` (no duplicate flights; ArrDelay missing only for the 1,787 cancelled/diverted flights; delay causes sum to ArrDelay for all 26,243 late flights). Converted this log from a table to one section per prompt.
+
+**Files changed:** `scripts/02_extract_san.R`, `scripts/03_audit.R`, `documentation/data_audit.md`, `documentation/wrangling_log.md`, `documentation/proposal.md`, `documentation/data_provenance.md`, `documentation/prompt_log.md`, `README.md`, `output/tables/02_*`, `output/tables/03_*`
