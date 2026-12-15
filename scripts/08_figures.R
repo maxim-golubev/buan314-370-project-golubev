@@ -99,7 +99,7 @@ q5b <- tbl("07_q05_daily_by_month.csv")
 f5 <- ggplot(daily, aes(month_label, late_share)) +
   geom_hline(yintercept = 0.40, linetype = "22", linewidth = 0.45, colour = col_ink2) +
   annotate("text", x = 0.5, y = 0.40, label = "40% of the day's flights late", vjust = -0.6, hjust = 0, size = 3, colour = col_ink2) +
-  geom_jitter(width = 0.16, height = 0, size = 0.9, alpha = 0.45, colour = col_ontime) +
+  geom_point(position = position_jitter(width = 0.16, height = 0, seed = 314), size = 0.9, alpha = 0.45, colour = col_ontime) +   # seeded: same picture every run
   geom_boxplot(outlier.shape = NA, fill = NA, colour = col_main, width = 0.55, linewidth = 0.5) +
   scale_x_discrete(labels = function(m) str_replace(m, " ", "\n")) + pct_axis(limits = c(0, 0.72)) +
   labs(title = paste0("Summer was worst: in August, ", q5b$days_over_40pct[q5b$month_label == "Aug 2026"],

@@ -174,6 +174,12 @@ q12b <- arr %>% mutate(prior_month_record = if_else(has_prev_record == 1, "Has a
 out(q12b, "07_q12b_with_without_record.csv")
 q12b2 <- arr %>% group_by(airline) %>% summarise(flights = n(), with_record = sum(has_prev_record), share_with_record = mean(has_prev_record), .groups = "drop")
 out(q12b2, "07_q12b_record_coverage_by_airline.csv")
+q12b3 <- arr %>% mutate(southwest = airline_group == "WN") %>% group_by(month_label) %>%
+  summarise(flights = n(), with_record = sum(has_prev_record), share_with_record = mean(has_prev_record),
+            southwest_flights = sum(southwest), southwest_with_record = sum(southwest & has_prev_record == 1),
+            southwest_share_with_record = southwest_with_record / southwest_flights,
+            other_airlines_share_with_record = sum(!southwest & has_prev_record == 1) / sum(!southwest), .groups = "drop")
+out(q12b3, "07_q12b_record_coverage_by_month.csv")
 # (c) the top 1% of arrival delays
 p99 <- quantile(arr$ArrDelay, .99)
 top <- arr %>% filter(ArrDelay >= p99)

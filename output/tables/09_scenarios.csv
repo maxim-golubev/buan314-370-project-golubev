@@ -1,0 +1,4 @@
+case,airline,dep_block,month_label,weekday,prev_late15_share,predicted_delay_min,predicted_probability_late,late_share_in_range,flights_like_this_in_the_data,reaches_beyond_the_data
+A. The careful booking,Delta,Morning (6-9 AM),Feb 2026,Tue,0.1,-13.898545806099303,-0.010240359830801155,TRUE,32,FALSE
+B. The convenient after-work flight in summer,Southwest,Evening (6-8 PM),Jul 2026,Fri,0.5,30.159346112740238,0.5385726515078068,TRUE,113,FALSE
+C. An ordinary midweek trip,United,Afternoon (2-5 PM),Mar 2026,Wed,0.25,11.461805233470667,0.25784876907910936,TRUE,18,FALSE

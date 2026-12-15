@@ -1,0 +1,31 @@
+term,group,level,slope_all_rows_min,slope_without_top1pct_min,sign_changes
+prev_late15_share,Same flight's late share last month (0 to 1),per 1.0 (per 0.10: divide by 10),40.42360310568199,38.16408383673946,FALSE
+dep_blockMidday (10 AM-1 PM),"Time of day (compared with Morning, 6-9 AM)",Midday (10 AM-1 PM),3.7128913576295144,3.7532746303950555,FALSE
+dep_blockAfternoon (2-5 PM),"Time of day (compared with Morning, 6-9 AM)",Afternoon (2-5 PM),7.212250105587728,6.178821121323596,FALSE
+dep_blockEvening (6-8 PM),"Time of day (compared with Morning, 6-9 AM)",Evening (6-8 PM),5.7848441357858364,5.847182433793943,FALSE
+dep_blockNight (9-10 PM),"Time of day (compared with Morning, 6-9 AM)",Night (9-10 PM),0.6266455827115031,-1.6734676541218976,TRUE
+airlineSkyWest,Airline (compared with Southwest),SkyWest,-2.180554718557307,-2.7802209067121084,FALSE
+airlineAlaska,Airline (compared with Southwest),Alaska,-3.6763854463026133,-5.085118984811092,FALSE
+airlineUnited,Airline (compared with Southwest),United,0.40789799818412353,-2.7898658508341163,TRUE
+airlineDelta,Airline (compared with Southwest),Delta,-1.6373838424108473,-5.032214734593175,FALSE
+airlineAmerican,Airline (compared with Southwest),American,4.290856414794798,-3.3018966719344087,TRUE
+airlineFrontier,Airline (compared with Southwest),Frontier,6.5976872397721,-0.20113236345565216,TRUE
+airlineJetBlue,Airline (compared with Southwest),JetBlue,-3.910492593859867,-8.767396645424384,FALSE
+"airlineOther (Hawaiian, Spirit)",Airline (compared with Southwest),"Other (Hawaiian, Spirit)",11.350865765727027,-1.5414923191696097,TRUE
+month_labelNov 2025,Month (compared with Oct 2025),Nov 2025,2.074701716281737,2.5523656024731065,FALSE
+month_labelDec 2025,Month (compared with Oct 2025),Dec 2025,3.8063512986348558,2.639833785857562,FALSE
+month_labelJan 2026,Month (compared with Oct 2025),Jan 2026,3.8663868094056397,-0.7700359684987996,TRUE
+month_labelFeb 2026,Month (compared with Oct 2025),Feb 2026,-1.7017897189910538,-1.4621632184508344,FALSE
+month_labelMar 2026,Month (compared with Oct 2025),Mar 2026,5.389381593129023,3.7198557709062356,FALSE
+month_labelApr 2026,Month (compared with Oct 2025),Apr 2026,-5.356330722272859,-3.7580623715498733,FALSE
+month_labelMay 2026,Month (compared with Oct 2025),May 2026,1.9080065217510098,2.8363208223371266,FALSE
+month_labelJun 2026,Month (compared with Oct 2025),Jun 2026,2.887261970477188,3.408421234889369,FALSE
+month_labelJul 2026,Month (compared with Oct 2025),Jul 2026,6.842417515861611,6.268800516393916,FALSE
+month_labelAug 2026,Month (compared with Oct 2025),Aug 2026,7.103166445192948,6.586268967593514,FALSE
+month_labelSep 2026,Month (compared with Oct 2025),Sep 2026,2.0690236555601915,2.1037054320507984,FALSE
+weekdayTue,Day of week (compared with Monday),Tue,-8.269579370101333,-6.416101648368551,FALSE
+weekdayWed,Day of week (compared with Monday),Wed,-5.321472054686435,-4.15956842625269,FALSE
+weekdayThu,Day of week (compared with Monday),Thu,1.0272426932620846,1.1267313710986901,FALSE
+weekdayFri,Day of week (compared with Monday),Fri,3.6524360934160622,3.1405804361197434,FALSE
+weekdaySat,Day of week (compared with Monday),Sat,-7.848850754465051,-6.564741011896344,FALSE
+weekdaySun,Day of week (compared with Monday),Sun,-0.7145115975232378,-0.03929211853147571,FALSE

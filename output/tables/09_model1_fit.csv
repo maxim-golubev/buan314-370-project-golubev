@@ -1,0 +1,2 @@
+model,flights,r_squared,rmse_min,sd_of_target_min,mean_target_min,mean_abs_error_min,smallest_prediction_min,largest_prediction_min
+Model 1: ArrDelay (minutes),65812,0.049123847886290636,50.412564573737804,51.69875839096227,5.998890779797794,24.84032709950469,-23.63444872384179,52.118002532674694

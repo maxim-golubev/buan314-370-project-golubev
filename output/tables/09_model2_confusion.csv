@@ -1,0 +1,5 @@
+actual,predicted,flights
+Actually late,Predicted late (0.5 or more),2319
+Actually late,Predicted not late (under 0.5),13014
+Actually not late,Predicted late (0.5 or more),1154
+Actually not late,Predicted not late (under 0.5),49325

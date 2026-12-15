@@ -1,0 +1,2 @@
+model,flights,r_squared,share_late_actual,mean_predicted_probability,smallest_prediction,largest_prediction,predictions_below_0,predictions_above_1,share_outside_0_1,share_classified_correctly,share_always_guess_not_late,late_flights_caught,late_flights,predicted_late
+Model 2: ArrDel15 (linear probability model),65812,0.10858371952398312,0.23298182702241022,0.23298182702242742,-0.09522852122638345,0.7951519498636551,732,0,0.011122591624627727,0.7847201118337082,0.7670181729775898,2319,15333,3473

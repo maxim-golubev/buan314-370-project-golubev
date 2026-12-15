@@ -44,10 +44,12 @@ Correlations are on the 65,812 model rows (`07_correlation_matrix.csv`). Group a
 | Case | Airline | Time of day | Month | Day | Same flight's late share last month |
 |---|---|---|---|---|---|
 | A. The careful booking | Delta | Morning (6-9 AM) | Feb 2026 | Tuesday | 10% |
-| B. The convenient after-work flight in summer | Southwest | Evening (6-8 PM) | Aug 2026 | Friday | 50% |
+| B. The convenient after-work flight in summer | Southwest | Evening (6-8 PM) | Jul 2026 | Friday | 50% |
 | C. An ordinary midweek trip | United | Afternoon (2-5 PM) | Mar 2026 | Wednesday | 25% |
 
 All values lie inside the range seen in the data (to be confirmed by the script).
+
+_Changed after the first run of the script:_ case B was first set in August 2026. The script showed that no Southwest Friday-evening flight in August has a prior-month record (see "Coverage" below), so the case was moved to July 2026, where 113 model rows match it. Nothing else in this plan was changed after fitting.
 
 ## Sensitivity checks promised in the proposal
 1. The minutes model refitted without the top 1% of delays (175 minutes or more), to see whether a few extreme flights drive it. The main model keeps them.
@@ -55,5 +57,5 @@ All values lie inside the range seen in the data (to be confirmed by the script)
 
 ## Limits I already know about
 - **Timing of the main predictor.** `prev_late15_share` is the record of the calendar month before the flight. A ticket bought several weeks ahead is bought before that month is over, and BTS publishes each month about two months later. So for early bookings the manager would have to use an older month's record. The model as fitted answers "how much does last month's record tell us"; how much an older record tells us is a next step.
-- **Coverage.** Only 65,812 of 100,627 arrived flights (65.4%) have a prior-month record, and only 42% of Southwest's. The models say nothing about the rest.
+- **Coverage.** Only 65,812 of 100,627 arrived flights (65.4%) have a prior-month record, and only 42% of Southwest's. The models say nothing about the rest. _Added after fitting:_ the gap is uneven across months (`output/tables/07_q12b_record_coverage_by_month.csv`). In seven of the twelve months fewer than 20% of Southwest's flights have a record (for example 241 of 3,707 in August 2026), while the other airlines together have between 72% and 97% in every month. A "flight" here is airline + flight number + destination, so the likely reason is that Southwest's flight numbers changed between those months; I have not checked that against Southwest's schedules. The month and airline slopes should be read with this in mind.
 - **Fit is judged on the same rows the models were fitted to.** No rows are held back (course rule), so the fit measures are optimistic for new flights.

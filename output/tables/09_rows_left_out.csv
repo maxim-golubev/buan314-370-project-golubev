@@ -1,0 +1,3 @@
+reason,flights
+"Arrived, but no prior-month record (prev_late15_share is missing)",34815
+Cancelled or diverted (no arrival delay exists),1660
