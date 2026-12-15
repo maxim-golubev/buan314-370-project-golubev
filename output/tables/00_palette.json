@@ -1,0 +1,33 @@
+{
+  "main": "#257de0",
+  "late": "#f47230",
+  "ontime": "#9c9c9c",
+  "ink": "#191919",
+  "ink2": "#666666",
+  "grid": "#e7e7e7",
+  "axis": "#c2c2c2",
+  "causes": {
+    "Late-arriving aircraft": "#257de0",
+    "Airline (carrier)": "#f47230",
+    "Air traffic system (NAS)": "#00b894",
+    "Weather": "#f2a600",
+    "Security": "#ee7fac"
+  },
+  "airlines": {
+    "Southwest": "#257de0",
+    "SkyWest": "#f47230",
+    "Alaska": "#00b894",
+    "United": "#f2a600",
+    "Delta": "#ee7fac",
+    "American": "#008a17",
+    "Frontier": "#6a4ce2",
+    "JetBlue": "#ec4647",
+    "Other (Hawaiian, Spirit)": "#9c9c9c"
+  },
+  "sequential": ["#eef5fe", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"],
+  "diverging": {
+    "low": "#257de0",
+    "mid": "#efefef",
+    "high": "#dc3c3d"
+  }
+}

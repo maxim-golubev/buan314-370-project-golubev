@@ -1,0 +1,2 @@
+flights,mean_min,sd_min,min_min,p25_min,median_min,p75_min,p90_min,p99_min,max_min,late_flights,late_share,late30_flights,late30_share
+100627,7.021246782669859,51.315197397790165,-81,-16,-5,14,47,175,1613,24839,0.24684229878659178,15857,0.15758196110387868

@@ -1,0 +1,24 @@
+name,value,n,note
+arrived_flights,100627,100627,
+late_share_overall,0.24684229878659178,100627,
+median_delay_min,-5,100627,
+mean_delay_min,7.021246782669859,100627,
+early_share,0.5751537857632644,100627,arrived before the scheduled time
+late_flights,24839,24839,
+late_median_delay_min,38,24839,
+late_mean_delay_min,59.9611900640113,24839,
+cause_share_late_aircraft,0.48434780740390604,24839,share of reported delay minutes
+days_over_40pct_late,43,365,days of 365
+flight_months_5plus,2969,2969,flight-months with 5+ trips in both months
+flight_months_correlation,0.6711728256974862,2969,
+flight_months_slope,0.6506898291381065,2969,line fitted for the scatter plot only (not one of the two models)
+flight_months_intercept,0.08107438607797814,2969,
+scheduled_flights,102287,102287,
+cancelled_flights,1246,102287,
+diverted_flights,414,102287,
+top1pct_cutoff_min,175,100627,
+top1pct_flights,1018,100627,
+top1pct_share_of_late_minutes,0.2304878016028189,24839,
+cor_ArrDel15_prev_share,0.2933590309252221,65812,
+cor_ArrDelay_prev_share,0.18445213941676117,65812,
+cor_ArrDelay_DepDelay,0.9604449032206176,65812,DepDelay is known only after departure

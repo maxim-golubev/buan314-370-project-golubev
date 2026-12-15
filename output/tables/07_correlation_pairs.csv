@@ -1,0 +1,56 @@
+var1,var2,correlation,label1,label2,flights
+Distance,CRSElapsedTime,0.9920612583235137,Distance (miles),Scheduled flight time (min),65812
+ArrDelay,DepDelay,0.9604449032206176,Arrival delay (min),"Departure delay (min), known only after departure",65812
+prev_late15_share,prev_mean_delay,0.7989680758688947,Same flight's late share last month,Same flight's mean delay last month (min),65812
+ArrDel15,arr_late30,0.7594523850620092,Arrived 15+ min late (1 = yes),Arrived 30+ min late (1 = yes),65812
+ArrDelay,arr_late30,0.6364310795826944,Arrival delay (min),Arrived 30+ min late (1 = yes),65812
+arr_late30,DepDelay,0.5962065478914633,Arrived 30+ min late (1 = yes),"Departure delay (min), known only after departure",65812
+ArrDelay,ArrDel15,0.5944944356305654,Arrival delay (min),Arrived 15+ min late (1 = yes),65812
+ArrDel15,DepDelay,0.5295124961854254,Arrived 15+ min late (1 = yes),"Departure delay (min), known only after departure",65812
+ArrDel15,prev_late15_share,0.2933590309252221,Arrived 15+ min late (1 = yes),Same flight's late share last month,65812
+arr_late30,prev_late15_share,0.26267602070888924,Arrived 30+ min late (1 = yes),Same flight's late share last month,65812
+prev_late15_share,dep_hour,0.23329058357329038,Same flight's late share last month,Scheduled departure hour,65812
+ArrDel15,prev_mean_delay,0.22879955157065532,Arrived 15+ min late (1 = yes),Same flight's mean delay last month (min),65812
+prev_trips,CRSElapsedTime,0.22251790392538676,Same flight's trips last month,Scheduled flight time (min),65812
+prev_trips,Distance,0.2158659871773684,Same flight's trips last month,Distance (miles),65812
+arr_late30,prev_mean_delay,0.20908371147437185,Arrived 30+ min late (1 = yes),Same flight's mean delay last month (min),65812
+prev_late15_share,prev_trips,-0.20193539927087467,Same flight's late share last month,Same flight's trips last month,65812
+ArrDelay,prev_late15_share,0.18445213941676117,Arrival delay (min),Same flight's late share last month,65812
+prev_mean_delay,dep_hour,0.1769834639193741,Same flight's mean delay last month (min),Scheduled departure hour,65812
+prev_late15_share,DepDelay,0.1683061785852449,Same flight's late share last month,"Departure delay (min), known only after departure",65812
+ArrDelay,prev_mean_delay,0.16357925924256994,Arrival delay (min),Same flight's mean delay last month (min),65812
+prev_mean_delay,prev_trips,-0.15464725105656058,Same flight's mean delay last month (min),Same flight's trips last month,65812
+prev_mean_delay,DepDelay,0.14625470947737956,Same flight's mean delay last month (min),"Departure delay (min), known only after departure",65812
+prev_late15_share,CRSElapsedTime,-0.14496433134762143,Same flight's late share last month,Scheduled flight time (min),65812
+prev_late15_share,Distance,-0.13423665831024498,Same flight's late share last month,Distance (miles),65812
+prev_trips,dep_hour,-0.11866692837112876,Same flight's trips last month,Scheduled departure hour,65812
+ArrDel15,dep_hour,0.11567617188773027,Arrived 15+ min late (1 = yes),Scheduled departure hour,65812
+arr_late30,dep_hour,0.10437280537466408,Arrived 30+ min late (1 = yes),Scheduled departure hour,65812
+dep_hour,DepDelay,0.09131214338656703,Scheduled departure hour,"Departure delay (min), known only after departure",65812
+prev_mean_delay,CRSElapsedTime,-0.0893472862515519,Same flight's mean delay last month (min),Scheduled flight time (min),65812
+prev_mean_delay,Distance,-0.07733721041106449,Same flight's mean delay last month (min),Distance (miles),65812
+ArrDel15,prev_trips,-0.07654635167948547,Arrived 15+ min late (1 = yes),Same flight's trips last month,65812
+arr_late30,prev_trips,-0.06623675343907531,Arrived 30+ min late (1 = yes),Same flight's trips last month,65812
+ArrDelay,dep_hour,0.06567964017021091,Arrival delay (min),Scheduled departure hour,65812
+ArrDel15,CRSElapsedTime,-0.06366827872433899,Arrived 15+ min late (1 = yes),Scheduled flight time (min),65812
+dep_hour,CRSElapsedTime,-0.061936466270016664,Scheduled departure hour,Scheduled flight time (min),65812
+arr_late30,CRSElapsedTime,-0.06149269644294109,Arrived 30+ min late (1 = yes),Scheduled flight time (min),65812
+ArrDel15,Distance,-0.05810943888519167,Arrived 15+ min late (1 = yes),Distance (miles),65812
+arr_late30,Distance,-0.0578780854680541,Arrived 30+ min late (1 = yes),Distance (miles),65812
+prev_trips,DepDelay,-0.043074361870635944,Same flight's trips last month,"Departure delay (min), known only after departure",65812
+prev_trips,weekend,0.041340178665416755,Same flight's trips last month,Weekend flight (1 = yes),65812
+dep_hour,Distance,-0.04044656790090694,Scheduled departure hour,Distance (miles),65812
+ArrDelay,prev_trips,-0.0381132284219779,Arrival delay (min),Same flight's trips last month,65812
+ArrDel15,weekend,-0.037592000192845754,Arrived 15+ min late (1 = yes),Weekend flight (1 = yes),65812
+prev_late15_share,weekend,-0.036843454855793906,Same flight's late share last month,Weekend flight (1 = yes),65812
+ArrDelay,CRSElapsedTime,-0.03487763717376401,Arrival delay (min),Scheduled flight time (min),65812
+arr_late30,weekend,-0.034471860049643706,Arrived 30+ min late (1 = yes),Weekend flight (1 = yes),65812
+ArrDelay,Distance,-0.029452385658117374,Arrival delay (min),Distance (miles),65812
+CRSElapsedTime,weekend,0.027873766803743993,Scheduled flight time (min),Weekend flight (1 = yes),65812
+ArrDelay,weekend,-0.026790469050207932,Arrival delay (min),Weekend flight (1 = yes),65812
+prev_mean_delay,weekend,-0.02523879765076443,Same flight's mean delay last month (min),Weekend flight (1 = yes),65812
+Distance,weekend,0.024488961436215484,Distance (miles),Weekend flight (1 = yes),65812
+weekend,DepDelay,-0.017571472423485904,Weekend flight (1 = yes),"Departure delay (min), known only after departure",65812
+CRSElapsedTime,DepDelay,-0.011910328347260293,Scheduled flight time (min),"Departure delay (min), known only after departure",65812
+Distance,DepDelay,-0.009610391875084985,Distance (miles),"Departure delay (min), known only after departure",65812
+dep_hour,weekend,-0.004877513702732087,Scheduled departure hour,Weekend flight (1 = yes),65812

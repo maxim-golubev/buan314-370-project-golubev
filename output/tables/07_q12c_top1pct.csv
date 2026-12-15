@@ -1,0 +1,2 @@
+cutoff_min,flights_at_or_above,share_of_flights,their_delay_minutes,all_late_flights_delay_minutes,share_of_late_minutes,mean_delay_all,mean_delay_without_them
+175,1018,0.01011656911166983,343283,1489376,0.2304878016028189,7.021246782669859,3.6466985914891494

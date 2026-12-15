@@ -6,6 +6,7 @@ scratch/*
 # OS / editor clutter
 .DS_Store
 .Rhistory
+Rplots.pdf
 .RData
 .Rproj.user/
 *.Rproj

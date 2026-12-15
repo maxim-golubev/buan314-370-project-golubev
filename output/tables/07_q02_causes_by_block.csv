@@ -1,0 +1,26 @@
+dep_block,cause,late_flights,delay_minutes,share_of_minutes
+Morning (6-9 AM),Late-arriving aircraft,4195,63056,0.24320123421078005
+Morning (6-9 AM),Airline (carrier),4195,94612,0.36490984475942534
+Morning (6-9 AM),Air traffic system (NAS),4195,84240,0.32490598785073765
+Morning (6-9 AM),Weather,4195,15756,0.06076945328319352
+Morning (6-9 AM),Security,4195,1611,0.006213479895863465
+Midday (10 AM-1 PM),Late-arriving aircraft,6921,192979,0.48796639998381697
+Midday (10 AM-1 PM),Airline (carrier),6921,87933,0.222347247367729
+Midday (10 AM-1 PM),Air traffic system (NAS),6921,100965,0.2552999423479554
+Midday (10 AM-1 PM),Weather,6921,13073,0.033056367516612895
+Midday (10 AM-1 PM),Security,6921,526,0.0013300427838857478
+Afternoon (2-5 PM),Late-arriving aircraft,7111,234867,0.5647742028567306
+Afternoon (2-5 PM),Airline (carrier),7111,90393,0.21736401673640168
+Afternoon (2-5 PM),Air traffic system (NAS),7111,78298,0.18827970951762613
+Afternoon (2-5 PM),Weather,7111,11713,0.028165728851055644
+Afternoon (2-5 PM),Security,7111,589,0.0014163420381859278
+Evening (6-8 PM),Late-arriving aircraft,4760,178108,0.6299891056749529
+Evening (6-8 PM),Airline (carrier),4760,53513,0.18928182345534034
+Evening (6-8 PM),Air traffic system (NAS),4760,44575,0.1576670581077831
+Evening (6-8 PM),Weather,4760,6314,0.022333366346439537
+Evening (6-8 PM),Security,4760,206,7.286464154840901e-4
+Night (9-10 PM),Late-arriving aircraft,1852,52366,0.3849054384817235
+Night (9-10 PM),Airline (carrier),1852,56299,0.4138141404934987
+Night (9-10 PM),Air traffic system (NAS),1852,17327,0.1273585252372307
+Night (9-10 PM),Weather,1852,10057,0.07392189578754714
+Night (9-10 PM),Security,1852,0,0
