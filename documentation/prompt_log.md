@@ -66,3 +66,19 @@ Every prompt to the AI assistant (Claude Code), in order. Each entry: the prompt
 
 **Files changed:** `documentation/proposal.md`, `documentation/prompt_log.md`
 
+
+## 9. 2026-12-14
+
+**Prompt:** "Hey! Go ahead and orient yourself in full in this repository, get to know everything, then briefly tell me where we stand. From Cairos, my personal assistant:" + a pasted note from Cairos (my other assistant) summarizing two Canvas posts: the 12/9 announcement that the recorded presentation is no longer required, and the 12/13 submission post (public repo, email the link, accepted through Sun 12/20).
+
+**What the assistant did:** Claude Code (Fable 5.2) re-read the instructions, the briefing pack and this repository; checked Git (clean, same commit as GitHub, public), GitHub Pages (not enabled) and the R setup (tidyverse present; plotly, renv and janitor not installed). Reported the status: Parts 1–5 done, Parts 6–13 not started. No analysis, no installs, nothing pushed.
+
+**Files changed:** `documentation/prompt_log.md` (briefing pack: `PROGRESS.md`)
+
+## 10. 2026-12-14
+
+**Prompt:** "Hey, so can you low-key just continue your work? Do the questions and whatnot and then also fill in whatever it is from my perspective here. Blah blah blah blah blah. Just kind of take the next few steps here. Like aim to get the project from like being half done to let's say like a solid 65% done. So once you feel really confident in these 65% kind of go ahead and stop and let me know in brief, meaning just like a couple of sentences explaining kind of what the status is. Other than that, you have free reign."
+
+**What the assistant did:** (Part 6, step 1) Drafted `documentation/eda_plan.md`: 12 sub-questions traced to the descriptive statement, with the "what I expect" column written by the assistant at my request, before any exploration script was run. Three expectations (hour, airline, month) lean on numbers already seen in the Part 2 screen, and the plan says so. Committed before running the analysis so the expectations are dated ahead of the results. Later steps of this prompt are logged in entry 10 (continued) below.
+
+**Files changed:** `documentation/eda_plan.md`, `documentation/prompt_log.md`
