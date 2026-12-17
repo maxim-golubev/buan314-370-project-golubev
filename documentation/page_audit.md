@@ -27,7 +27,7 @@ Image-like elements in the page (`img`, `canvas`, `picture`, `object`, `embed`, 
 The page quotes 108 numbers in its text. Each is written as a key and filled in from the same register the static report uses (`output/tables/10_report_numbers.csv`), so a number cannot differ between the two reports. `scripts/11_page_data.R` stops if the page uses a key that is not in the register. **Mismatched numbers: none.**
 
 ## 3. One file, nothing loaded from elsewhere
-File size: 252,687 bytes. Requests made by the page other than the file itself: **none**. Elements with a `src` or a stylesheet link: **none**. The three links in the page (the repository, the PDF report, the prompt log) are ordinary links that load nothing until clicked.
+File size: 253,109 bytes. Requests made by the page other than the file itself: **none**. Elements with a `src` or a stylesheet link: **none**. The three links in the page (the repository, the PDF report, the prompt log) are ordinary links that load nothing until clicked.
 
 ## 4. Copied alone to an empty folder, network off
 The page opened and every chart drew. JavaScript errors: **none**, at desktop width (1,100 px) and at phone width (390 px).

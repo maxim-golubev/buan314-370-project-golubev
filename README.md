@@ -6,7 +6,7 @@ A research proposal and first-pass analysis for a corporate travel manager decid
 ## Deliverables
 | Deliverable | Where |
 |---|---|
-| Static report (PDF, typeset in LaTeX and compiled in Overleaf) | `report/static_report.pdf` _(not compiled yet)_; LaTeX source in [`report/static/`](report/static/) |
+| Static report (PDF, typeset in LaTeX and compiled in Overleaf) | [`report/static_report.pdf`](report/static_report.pdf); LaTeX source in [`report/static/`](report/static/) |
 | Interactive report (one HTML file) | [`docs/index.html`](docs/index.html); public address once GitHub Pages is switched on: https://maxim-golubev.github.io/buan314-370-project-golubev/ |
 | Slides (PDF) | [`presentation/slides.pdf`](presentation/slides.pdf) |
 | Recorded presentation | Not required: the instructor waived the recording (course announcement, December 9, 2026) |
@@ -74,6 +74,6 @@ The master script runs the thirteen numbered scripts in order, each in a fresh R
 ## AI use
 I used Claude Code (Anthropic), running the Claude Opus 5.5 and Claude Fable 5.2 models, throughout the project. I used the Hemmingway writing model once, to reword the three problem statements; its output contained factual errors and was corrected against the data.
 
-Claude Code wrote and ran every script in this repository, built the figures, the LaTeX report, the interactive report and the slides, set up the repository and kept the logs. At my request it also made many of the analyst's choices and drafted text for me to review: the exploration plan with its expectations, the choice of predictors, the reading of the results and the first drafts of both reports. Each of those documents says so.
+Claude Code wrote and ran every script in this repository, built the figures, the LaTeX report, the interactive report and the slides, set up the repository and kept the logs. At my request it also made many of the analyst's choices and wrote the text: the exploration plan with its expectations, the choice of predictors, the reading of the results, and the text of both reports, which it wrote in my voice from a style guide built on my own writing. Each of those documents says so.
 
 How the work was checked: 18 automatic tests guard the data, including a recomputation by hand of the prior-month record for a random sample of flights; three predictions of each model were worked out by hand and matched the script; every number in both reports is filled in by a script from the output tables ([`documentation/number_audit.md`](documentation/number_audit.md)); the interactive report was checked against the processed data in a browser ([`documentation/page_audit.md`](documentation/page_audit.md)); and the whole analysis reruns from the raw files with one command. Every prompt, what the assistant did with it, and the mistakes these checks caught are in [`documentation/prompt_log.md`](documentation/prompt_log.md).

@@ -1,21 +1,21 @@
 \section{Findings and recommendations}
 
-\textbf{The answer to the descriptive statement.} Between October 2025 and September 2026, \val{q1.late.share} of flights departing SAN arrived 15 or more minutes late, and a late flight was typically \val{q2.median} minutes late. The kinds of flights that were late most often were:
+\textbf{The answer to the descriptive statement.} Between October 2025 and September 2026, \val{q1.late.share} of flights departing SAN arrived 15 or more minutes late, and a late flight was typically \val{q2.median} minutes late. Looking back at the twelve sub-questions, these are the kinds of flights that were late most often:
 
 \begin{itemize}
 \item \textbf{Flights that leave after noon}, above all from 1 PM to 8 PM (\val{hr.1to8.min} to \val{hr.1to8.max} late, against \val{blk.morning.share} in the morning).
-\item \textbf{Southwest and Frontier flights after noon} (\val{ba.southwest.after} and \val{ba.frontier.after} late). Before noon these two airlines were about as reliable as the others.
+\item \textbf{Southwest and Frontier flights after noon} (\val{ba.southwest.after} and \val{ba.frontier.after} late). Before noon, these two airlines were about as reliable as the others.
 \item \textbf{Flights to San Francisco} (\val{dest.sfo.share} late).
 \item \textbf{Flights in the summer months}, June to September, and on Mondays, Thursdays, Fridays and Sundays.
 \item \textbf{Flights that were often late the month before}: \val{prev.b6.share} late when last month's late share was 50\% or more, against \val{prev.b1.share} when it was under 10\%.
 \end{itemize}
 
-\textbf{What the models add.} They show that these patterns hold when the others are held fixed, and how large each one is by itself. A flight's own record last month is the strongest single signal. The airline gaps shrink once the flight's record and its timing are accounted for. The models also show the limit of what can be known at booking: the minutes of delay of a single flight cannot be predicted from these five facts, and most late flights are not flagged in advance. What can be done is to sort flights into lower and higher risk.
+\textbf{What the models add.} They show that these patterns still hold when the others are held fixed, and how large each one is by itself. A flight's own record last month is the strongest single signal. The gaps between airlines shrink once the flight's record and its timing are accounted for. I think the models are just as useful for what they cannot do: the minutes of delay of a single flight cannot be predicted from these five facts, and most late flights are not flagged in advance. What can be done is to sort flights into lower and higher risk.
 
 \textbf{What I recommend to the travel manager.}
 
 \begin{enumerate}
-\item \textbf{For trips with a fixed start time, book a departure before 10 AM where one exists.} Morning flights were late \val{blk.morning.share} of the time and their delays are less often inherited from earlier flights.
+\item \textbf{For trips with a fixed start time, book a departure before 10 AM where one exists.} Morning flights were late \val{blk.morning.share} of the time, and their delays are less often inherited from earlier flights.
 \item \textbf{Treat a Southwest or Frontier departure after noon as high risk} for such trips, and prefer a morning flight or another airline on the same route. Delta had the lowest late share of any airline in the morning, at midday, in the afternoon and in the evening.
 \item \textbf{Look up the flight's record for the last full month before booking.} Flights whose late share last month was 30\% or more arrived late \val{prev.30plus.share} of the time (\val{prev.30plus.n} flights), against \val{prev.under30.share} for the rest.
 \item \textbf{For the Bay Area, consider Oakland or San Jose} in place of San Francisco when the meeting location allows it.

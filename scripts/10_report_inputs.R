@@ -357,10 +357,10 @@ write_tex <- function(lines, file) {
 write_tex(paste0("\\setval{", numbers$key, "}{", minus(tex(numbers$value)), "}"), "numbers.tex")
 
 # Table: key variables (definitions from the codebook)
-kv <- c("ArrDelay", "ArrDel15", "prev_late15_share", "dep_block", "airline_group", "month_label", "weekday", "Dest", "Distance", "status", "DepDelay")
+kv <- c("ArrDelay", "ArrDel15", "prev_late15_share", "dep_block", "airline_group", "month_label", "weekday", "DepDelay")
 kvt <- cb %>% filter(variable %in% kv) %>% mutate(variable = factor(variable, kv)) %>% arrange(variable)
 stopifnot(nrow(kvt) == length(kv))
-write_tex(c("\\begin{tabular}{@{}p{0.19\\textwidth}p{0.09\\textwidth}p{0.43\\textwidth}p{0.21\\textwidth}@{}}", "\\toprule",
+write_tex(c("\\begin{tabular}{@{}p{0.19\\textwidth}p{0.09\\textwidth}>{\\raggedright\\arraybackslash}p{0.43\\textwidth}>{\\raggedright\\arraybackslash}p{0.21\\textwidth}@{}}", "\\toprule",
             "Variable & Type & Definition & Role in this project \\\\", "\\midrule",
             paste0("\\texttt{", tex(kvt$variable), "} & ", tex(kvt$type), " & ", tex(sub("^BTS: ", "", kvt$definition)), " & ", tex(kvt$role), " \\\\"),
             "\\bottomrule", "\\end{tabular}"), "tab_variables.tex")
@@ -399,8 +399,20 @@ write_tex(c("\\begin{tabular}{@{}lrrrr@{}}", "\\toprule",
             paste0("R-squared & \\multicolumn{2}{r}{", f3(fit1$r_squared), "} & \\multicolumn{2}{r}{", f3(fit2$r_squared), "} \\\\"),
             "\\bottomrule", "\\end{tabular}"), "tab_models.tex")
 
+# The two fitted equations, written out in full
+eq <- function(e, d, head) {
+  grp <- function(prefix, name, base) { x <- e %>% filter(startsWith(term, prefix))
+    paste0("\\quad + ", name, ": ", paste0(tex(sub(" \\(.*$", "", x$level)), " ", minus(sg(x$estimate, d)), collapse = ", "), " (", base, " 0)") }
+  c("\\begin{quote}\\small\\raggedright", paste0(head, " = ", minus(formatC(e$estimate[1], format = "f", digits = d)), " + ",
+      formatC(e$estimate[e$term == "prev_late15_share"], format = "f", digits = d), " $\\times$ (the same flight's late share last month, from 0 to 1)\\\\"),
+    paste0(grp("dep_block", "time of day", "Morning"), "\\\\"), paste0(grp("airline", "airline", "Southwest"), "\\\\"),
+    paste0(grp("month_label", "month", "Oct 2025"), "\\\\"), grp("weekday", "day of the week", "Mon"), "\\end{quote}")
+}
+write_tex(eq(e1, 2, "Predicted arrival delay (minutes)"), "eq_model1.tex")
+write_tex(eq(e2, 4, "Predicted probability of arriving late"), "eq_model2.tex")
+
 # Table: classification table
-write_tex(c("\\begin{tabular}{@{}lrrr@{}}", "\\toprule", " & Predicted not late & Predicted late & \\\\", " & (under 0.5) & (0.5 or more) & Total \\\\", "\\midrule",
+write_tex(c("\\setlength{\\tabcolsep}{4pt}", "\\begin{tabular}{@{}lrrr@{}}", "\\toprule", " & Predicted & Predicted & \\\\", " & not late & late & Total \\\\", "\\midrule",
             paste0("Actually not late & ", n0(cfv("^Actually not late", "^Predicted not late")), " & ", n0(cfv("^Actually not late", "^Predicted late")), " & ",
                    n0(cfv("^Actually not late", "^Predicted not late") + cfv("^Actually not late", "^Predicted late")), " \\\\"),
             paste0("Actually late & ", n0(cfv("^Actually late", "^Predicted not late")), " & ", n0(cfv("^Actually late", "^Predicted late")), " & ",
@@ -409,7 +421,7 @@ write_tex(c("\\begin{tabular}{@{}lrrr@{}}", "\\toprule", " & Predicted not late 
             "\\bottomrule", "\\end{tabular}"), "tab_confusion.tex")
 
 # Table: predicted probability against what happened
-write_tex(c("\\begin{tabular}{@{}lrrr@{}}", "\\toprule", "Predicted probability & Flights & Mean predicted & Share actually late \\\\", "\\midrule",
+write_tex(c("\\setlength{\\tabcolsep}{4pt}", "\\begin{tabular}{@{}lrrr@{}}", "\\toprule", "Predicted & Flights & Mean predicted & Actually late \\\\", "\\midrule",
             paste0(tex(bd$predicted_probability), " & ", n0(bd$flights), " & ", minus(f2(bd$mean_predicted)), " & ", tex(p1(bd$share_actually_late)), " \\\\"),
             "\\bottomrule", "\\end{tabular}"), "tab_bands.tex")
 
@@ -422,13 +434,13 @@ write_tex(c("\\begin{tabular}{@{}p{0.44\\textwidth}rrr@{}}", "\\toprule",
             "\\bottomrule", "\\end{tabular}"), "tab_scenarios.tex")
 
 # Appendix A: the codebook
-write_tex(c("\\begin{longtable}{@{}p{0.20\\textwidth}p{0.08\\textwidth}p{0.36\\textwidth}p{0.17\\textwidth}p{0.08\\textwidth}@{}}", "\\toprule",
+write_tex(c("\\begin{longtable}{@{}p{0.20\\textwidth}p{0.08\\textwidth}>{\\raggedright\\arraybackslash}p{0.36\\textwidth}>{\\raggedright\\arraybackslash}p{0.17\\textwidth}p{0.08\\textwidth}@{}}", "\\toprule",
             "Variable & Type & Definition & Values & Missing \\\\", "\\midrule", "\\endhead",
             paste0("\\texttt{", gsub("\\_", "\\_\\allowbreak ", tex(cb$variable), fixed = TRUE), "} & ", tex(cb$type), " & ", tex(cb$definition), " & ", tex(cb$values), " & ", n0(cb$missing_n), " \\\\"),
             "\\bottomrule", "\\end{longtable}"), "tab_codebook.tex")
 
 # Appendix B: the wrangling log
-write_tex(c("\\begin{longtable}{@{}p{0.04\\textwidth}p{0.36\\textwidth}p{0.30\\textwidth}p{0.10\\textwidth}p{0.10\\textwidth}@{}}", "\\toprule",
+write_tex(c("\\begin{longtable}{@{}p{0.04\\textwidth}>{\\raggedright\\arraybackslash}p{0.35\\textwidth}>{\\raggedright\\arraybackslash}p{0.30\\textwidth}>{\\raggedright\\arraybackslash}p{0.09\\textwidth}>{\\raggedright\\arraybackslash}p{0.09\\textwidth}@{}}", "\\toprule",
             "Step & What changed & Why & Rows before & Rows after \\\\", "\\midrule", "\\endhead",
             paste0(steps$step, " & ", tex(steps$what), " & ", tex(steps$why), " & ", n0(steps$rows_before), " & ", n0(steps$rows_after), " \\\\"),
             "\\bottomrule", "\\end{longtable}"), "tab_wrangling.tex")

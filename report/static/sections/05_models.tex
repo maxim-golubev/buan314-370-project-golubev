@@ -15,76 +15,61 @@ Both models use the same five predictors, all known when a ticket is booked and 
 \item \textbf{Day of the week}, because the gap between the best and worst day was \val{wd.gap} points.
 \end{itemize}
 
-I left out distance (correlation \val{q8.r.late} with arriving late) and the destination, which would add many categories on top of the flight's own record. Nothing known only after departure is used.
+I left out distance (correlation \val{q8.r.late} with arriving late) and the destination, which would add many categories on top of the flight's own record. Nothing that is known only after departure is used.
 
-Each category is compared with a base: a morning flight (6 to 9 AM), on Southwest, in October 2025, on a Monday. The models are fitted on the \val{n.model} arrived flights that have a prior-month record. The \val{n.norecord} arrived flights without a record and the \val{n.cancdiv} cancelled or diverted flights are not in them. No flights were set aside for testing: the fit reported below is measured on the same flights the models were fitted to, so it flatters the models somewhat.
+Each category is compared with a base: a morning flight (6 to 9 AM), on Southwest, in October 2025, on a Monday. The models are fitted on the \val{n.model} arrived flights that have a prior-month record. The \val{n.norecord} arrived flights without a record and the \val{n.cancdiv} cancelled or diverted flights are not in them. No flights were set aside for testing. The fit I report below is measured on the same flights the models were fitted to, so it flatters the models somewhat.
 
-Table~\ref{tab:models} gives every slope of both models.
-
-\begin{table}[!htbp]
-\centering\footnotesize
-\caption{Slopes of the two linear regressions. Each slope is the change in the prediction with the other predictors held fixed. For the categories it is the difference from the base category (morning, Southwest, October 2025, Monday).}
-\label{tab:models}
-\input{generated/tab_models}
-\end{table}
+Every slope of both models, with its standard error, is in Appendix~D (Table~\ref{tab:models}).
 
 \subsection{Model 1: arrival delay in minutes}
 
-\textbf{Fitted equation.} The predicted arrival delay, in minutes, is
-\begin{center}
-\val{m1.s.int} + \val{m1.a.prev} $\times$ (the same flight's late share last month, from 0 to 1) \\
-+ the slope for the time of day + the slope for the airline + the slope for the month + the slope for the day of the week,
-\end{center}
-with the slopes taken from Table~\ref{tab:models} and zero for a base category.
+\textbf{Fitted equation.} For a category, the number for its base (morning, Southwest, October 2025, Monday) is zero.
+\input{generated/eq_model1}
 
 \textbf{What the slopes mean.} A flight whose late share last month was 10 percentage points higher is predicted to arrive \val{m1.prev10} minutes later. Compared with a morning flight, an afternoon flight is predicted to arrive \val{m1.a.afternoon} minutes later and an evening flight \val{m1.a.evening} minutes later. Compared with Monday, a Tuesday flight is predicted to arrive \val{m1.a.tue} minutes earlier and a Saturday flight \val{m1.a.sat} minutes earlier. July (\val{m1.s.jul26} minutes) and August (\val{m1.s.aug26}) are the latest months against October. Among the airlines, Alaska and JetBlue are predicted to arrive \val{m1.a.alaska} and \val{m1.a.jetblue} minutes earlier than Southwest, and American and Frontier \val{m1.a.american} and \val{m1.a.frontier} minutes later.
 
-\textbf{Fit.} R-squared is \val{m1.r2}: the five predictors account for about \val{m1.r2.pct} of the variation in arrival delay. The typical error (root mean squared error) is \val{m1.rmse} minutes, hardly less than the \val{m1.sd}-minute standard deviation of the delays themselves. The model's predictions run only from \val{m1.pred.min} to \val{m1.pred.max} minutes, while real delays reach \val{q1.max} minutes (Figure~\ref{fig:m1}). This model cannot tell the manager how many minutes late a particular flight will be. It shows the direction and the rough size of each pattern.
+\textbf{Fit.} R-squared is \val{m1.r2}: the five predictors account for about \val{m1.r2.pct} of the variation in arrival delay. The typical error (root mean squared error) is \val{m1.rmse} minutes, hardly less than the \val{m1.sd}-minute standard deviation of the delays themselves. The model's predictions run only from \val{m1.pred.min} to \val{m1.pred.max} minutes, while real delays reach \val{q1.max} minutes (Figure~\ref{fig:m1}). Honestly, this model cannot tell the manager how many minutes late a particular flight will be. What it does show is the direction and the rough size of each pattern.
 
-\fig{fig13_model1_predicted_vs_actual.png}{Model 1: actual arrival delay against the delay the model predicts. \src; \val{n.model} arrived flights departing SAN with a prior-month record, Oct 2025 to Sep 2026.}{fig:m1}
+\fig[0.63]{fig13_model1_predicted_vs_actual.png}{Model 1: actual arrival delay against the delay the model predicts, \val{n.model} flights. \src.}{fig:m1}
 
-\textbf{Sensitivity to extreme delays.} Fitted again without the top 1\% of delays (\val{sens.m1.n} flights), R-squared rises to \val{sens.m1.r2} and the slope on last month's record barely moves (\val{m1.a.prev} to \val{sens.m1.slope}). But \val{sens.flips} of the \val{n.slopes} slopes change sign, \val{sens.flips.airlines} of them airlines: United, American, Frontier and the Hawaiian and Spirit group go from later than Southwest to earlier (American from \val{m1.s.american} to \val{sens.s.american} minutes). Without the extreme delays all \val{sens.airlines.negative} airline groups are predicted to arrive earlier than Southwest, which is close to what Model~2 says: there, only Frontier and the small Hawaiian and Spirit group are above Southwest. The airline comparison in the minutes model therefore rests on a small number of very long delays. The extreme delays are real and stay in the model, but for comparing airlines Model~2 is the one to trust.
+\textbf{Sensitivity to extreme delays.} Fitted again without the top 1\% of delays (\val{sens.m1.n} flights), R-squared rises to \val{sens.m1.r2} and the slope on last month's record barely moves (\val{m1.a.prev} to \val{sens.m1.slope}). But \val{sens.flips} of the \val{n.slopes} slopes change sign, \val{sens.flips.airlines} of them airlines: United, American, Frontier and the Hawaiian and Spirit group go from later than Southwest to earlier (American from \val{m1.s.american} to \val{sens.s.american} minutes). Without the extreme delays all \val{sens.airlines.negative} airline groups are predicted to arrive earlier than Southwest, which is close to what Model~2 says: there, only Frontier and the small Hawaiian and Spirit group are above Southwest. So the airline comparison in the minutes model rests on a small number of very long delays. The extreme delays are real and they stay in the model, but for comparing airlines I would trust Model~2.
 
 \subsection{Model 2: late or not (linear probability model)}
 
-\textbf{Fitted equation.} The predicted probability of arriving 15 or more minutes late is
-\begin{center}
-\val{m2.int.raw} + \val{m2.prev.raw} $\times$ (the same flight's late share last month, from 0 to 1) \\
-+ the slopes for the time of day, the airline, the month and the day of the week,
-\end{center}
-with the slopes from Table~\ref{tab:models} divided by 100, since the table shows them in percentage points.
+\textbf{Fitted equation.} The prediction is read as a probability, again with zero for a base category.
+\input{generated/eq_model2}
 
 \textbf{What the slopes mean.} A flight whose late share last month was 10 percentage points higher has a predicted probability of arriving late that is \val{m2.prev10} percentage points higher. Compared with a morning flight, the probability is \val{m2.a.midday} points higher at midday, \val{m2.a.afternoon} points higher in the afternoon, \val{m2.a.evening} points higher in the evening and \val{m2.a.night} points higher at night. Compared with Southwest, Delta is \val{m2.a.delta} points lower, JetBlue \val{m2.a.jetblue}, Alaska \val{m2.a.alaska}, SkyWest \val{m2.a.skywest}, United \val{m2.a.united} and American \val{m2.a.american} points lower; Frontier is \val{m2.a.frontier} points higher. August (\val{m2.s.aug26} points) and July (\val{m2.s.jul26}) are the highest months against October. Compared with Monday, Saturday (\val{m2.s.sat}), Tuesday (\val{m2.s.tue}) and Wednesday (\val{m2.s.wed}) are lower and Friday (\val{m2.s.fri}) is higher.
 
-These gaps are smaller than the raw ones in Section~4. Delta's raw gap from Southwest is \val{air.gap.wn.dl} points; with the flight's own record, the time, the month and the day held fixed it is \val{m2.a.delta}. Part of what looks like an airline difference is a difference in which flights the airlines run.
+These gaps are smaller than the raw ones in Section~4, and I think the reason is worth spelling out. Delta's raw gap from Southwest is \val{air.gap.wn.dl} points; with the flight's own record, the time, the month and the day held fixed it is \val{m2.a.delta}. Part of what looks like a difference between airlines is really a difference in which flights the airlines run.
 
-\textbf{Fit and classification.} R-squared is \val{m2.r2}. Counting a predicted probability of 0.5 or more as ``late,'' the model classifies \val{m2.acc} of the flights correctly (Table~\ref{tab:confusion}). Always guessing ``not late'' would be right \val{m2.base} of the time, so the gain is \val{m2.gain} percentage points. The model flags \val{m2.flagged} flights as late, and \val{m2.precision} of those were late; but it catches only \val{m2.caught} of the \val{m2.late} late flights (\val{m2.caught.share}). As a yes-or-no classifier at the 0.5 cutoff it is of little use.
+\textbf{Fit and classification.} R-squared is \val{m2.r2}. Counting a predicted probability of 0.5 or more as ``late,'' the model classifies \val{m2.acc} of the flights correctly (Table~\ref{tab:confusion}). Always guessing ``not late'' would be right \val{m2.base} of the time, so the gain is \val{m2.gain} percentage points. The model flags \val{m2.flagged} flights as late, and \val{m2.precision} of those were late; but it catches only \val{m2.caught} of the \val{m2.late} late flights (\val{m2.caught.share}). As a yes-or-no classifier at the 0.5 cutoff, it is of little use.
+
+\textbf{Predictions outside 0 to 1.} A straight line can leave the range a probability must stay in. Here \val{m2.below0} predictions (\val{m2.outside.share} of the flights) are below 0, the lowest being \val{m2.pred.min}, and \val{m2.above1} are above 1. I report them as they are and do not trim them. Of the flights with a prediction below 0, \val{band1.actual} were late, so ``below zero'' should be read as ``very low,'' not ``impossible.''
+
+\textbf{Where the model is useful.} Read as a risk score, however, it sorts flights well (Table~\ref{tab:bands}, Figure~\ref{fig:m2}). Flights with a predicted probability between 0.1 and 0.2 were late \val{band3.actual} of the time; flights at 0.6 or more were late \val{band8.actual} of the time. Between 0.1 and 0.5 the predicted and actual shares agree within \val{band.mid.maxgap} percentage points. Above 0.5 the model understates the risk: flights it put at \val{band7.pred} on average were late \val{band7.actual} of the time.
 
 \begin{table}[!htbp]
-\centering\small
+\footnotesize
+\begin{minipage}[t]{0.44\textwidth}\centering
 \caption{Model 2: classification table at a cutoff of 0.5, on the \val{n.model} flights the model was fitted to.}
 \label{tab:confusion}
 \input{generated/tab_confusion}
-\end{table}
-
-\textbf{Predictions outside 0 to 1.} A straight line can leave the range a probability must stay in. Here \val{m2.below0} predictions (\val{m2.outside.share} of the flights) are below 0, the lowest being \val{m2.pred.min}, and \val{m2.above1} are above 1. I report them as they are. Of the flights with a prediction below 0, \val{band1.actual} were late, so ``below zero'' should be read as ``very low,'' not ``impossible.''
-
-\textbf{Where the model is useful.} Read as a risk score, it sorts flights well (Table~\ref{tab:bands}, Figure~\ref{fig:m2}). Flights with a predicted probability between 0.1 and 0.2 were late \val{band3.actual} of the time; flights at 0.6 or more were late \val{band8.actual} of the time. Between 0.1 and 0.5 the predicted and actual shares agree within \val{band.mid.maxgap} percentage points. Above 0.5 the model understates the risk: flights it put at \val{band7.pred} on average were late \val{band7.actual} of the time.
-
-\begin{table}[!htbp]
-\centering\small
-\caption{Model 2: predicted probability of arriving late against the share of flights that did, in bands of the prediction.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}\centering
+\caption{Model 2: predicted probability against the share of flights that were late, in bands of the prediction.}
 \label{tab:bands}
 \input{generated/tab_bands}
+\end{minipage}
 \end{table}
 
-\fig{fig15_model2_predicted_probability.pdf}{Model 2: predicted probability of arriving late, for flights that were not late (top) and flights that were (bottom). \src; \val{n.model} arrived flights departing SAN with a prior-month record, Oct 2025 to Sep 2026.}{fig:m2}
+\fig[0.63]{fig15_model2_predicted_probability.pdf}{Model 2: predicted probability of arriving late, for flights that were not late (top) and flights that were (bottom), \val{n.model} flights. \src.}{fig:m2}
 
 \textbf{A 30-minute cutoff.} Defining ``late'' as 30 or more minutes gives the same pattern, a little weaker: R-squared \val{sens.m2.r2} and a slope of \val{sens.m2.slope} on last month's record, against \val{m2.prev.raw}.
 
 \subsection{Predictions for three bookings}
 
-Table~\ref{tab:cases} applies both models to three bookings a manager might face. Case~A is the careful choice: a morning flight on Delta on a Tuesday in February whose late share last month was \val{sc.a.prev}. The models predict an arrival about \val{sc.a.delay.abs} minutes early and a probability of arriving late just below zero, which is as safe as the model can say a flight is. Case~B is the convenient one: a Friday evening flight on Southwest in July whose late share last month was \val{sc.b.prev}. The models predict about \val{sc.b.delay.abs} minutes of delay and a \val{sc.b.prob.pct} chance of arriving late, the only one of the three that the 0.5 cutoff calls late. Case~C is an ordinary midweek afternoon flight on United: about \val{sc.c.delay.abs} minutes and a \val{sc.c.prob.pct} chance, close to the overall average. All three use values that occur in the data.
+To see the models at work, Table~\ref{tab:cases} applies both of them to three bookings a manager might face. Case~A is the careful choice: a morning flight on Delta on a Tuesday in February whose late share last month was \val{sc.a.prev}. The models predict an arrival about \val{sc.a.delay.abs} minutes early and a probability of arriving late just below zero, which is as safe as the model can say a flight is. Case~B is the convenient one: a Friday evening flight on Southwest in July whose late share last month was \val{sc.b.prev}. The models predict about \val{sc.b.delay.abs} minutes of delay and a \val{sc.b.prob.pct} chance of arriving late, the only one of the three that the 0.5 cutoff calls late. Case~C is an ordinary midweek afternoon flight on United: about \val{sc.c.delay.abs} minutes and a \val{sc.c.prob.pct} chance, close to the overall average. All three use values that occur in the data.
 
 \begin{table}[!htbp]
 \centering\small

@@ -127,3 +127,36 @@ Every prompt to the AI assistant (Claude Code), in order. Each entry: the prompt
 - *Changed from the earlier plan.* The report keeps 12 of the 14 prototyped figures: the weekday bar chart became a sentence and Model 1's error plot was left out. The interactive plan was brought up to date to match what was built.
 
 **Files changed:** `report/static/**`, `docs/index.html`, `presentation/slides_source.html`, `presentation/slides.html`, `presentation/slides.pdf`, `scripts/10_report_inputs.R`, `scripts/11_page_data.R`, `scripts/12_versions.R`, `scripts/13_slides.R`, `run_all.R`, `install_packages.R`, `README.md`, `.gitignore`, `documentation/number_audit.md`, `documentation/page_audit.md`, `documentation/interactive_plan.md`, `documentation/software_versions.txt`, `documentation/software_versions.csv`, `documentation/postmortem_evidence.md`, `documentation/fresh_copy_test.md`, `documentation/wrangling_log.md`, `documentation/prompt_log.md`, `output/tables/10_*`, `output/tables/11_*`
+
+## 15. 2026-12-17
+
+**Prompt:** "Okay, very good, and the 88% that's done so far is a worthy, you say? And what do you mean about the three points and the one point? Is that grade-wise, or what is this?"
+
+**What the assistant did:** Explained that the percentages are its own estimate of how much of the rubric's work exists, not a grade. Said the project was not A-level as it stood and listed why: the text was the assistant's draft, the postmortem was unwritten, the report was not compiled, the page was not public, the numeric target's correlation is 0.18, and the log shows how much the assistant decided. No files changed.
+
+**Files changed:** none
+
+## 16. 2026-12-17
+
+**Prompt:** "I see, yeah, as for all the stuff, you need to use the style guide, use Hemingway if needed, blah blah blah, and then you'll be auditing things consistently after you finish everything, but let me give me a second and I'll sign in."
+
+**What the assistant did:** Read my style guide and rewrote the text of the static report (all eight sections and the AI-use statement) and of the interactive report in my voice from it: first person, plain and direct, with my hedges where the evidence is thin. It did not use the Hemingway tool; it said it would only if a passage still read badly, because the tool had changed facts before. The guide tells the assistant to ask its set-up questions before writing; it treated them as answered by the project and said so. It declined to write the postmortem, because that is my rating of the assistant and asks for things only I can supply; it offered to type up what I say out loud. The AI-use statements in both reports and the README now say that the assistant wrote the text in my voice from a style guide. Caught while rewriting: the executive summary was 297 words against the limit of 250 (the earlier draft was over as well); cut to 249.
+
+**Files changed:** `report/static/sections/*.tex`, `docs/index.html`, `README.md`
+
+## 17. 2026-12-17
+
+**Prompt:** "Ok I have signed in! lmk if i can quit the browser"
+
+**What the assistant did:** I signed in to Overleaf by hand in a browser window the assistant opened; it never saw or typed my password. It then worked in that signed-in browser in the background: uploaded the zip as a new project, compiled, read the log and downloaded the PDF. The first compile had 0 errors and 0 warnings, so the structure check done without LaTeX had held. But the body ran about 20 pages against the 10 to 14 asked for, with several figures and tables alone on half-empty pages. Changes made: figures and tables allowed to share pages with text; figures a little smaller with shorter captions (the full source line is inside each figure); the two fitted equations written out in full in the text and the table of all slopes moved to a new Appendix D, with the correlation matrix table (the heat map with every value stays in the body); the key-variables table cut from 11 to 8 rows; the classification table and the bands table set side by side; type size 10 point. Fourth compile: 0 errors, 0 warnings, 19 pages, body ending on page 14. Saved as `report/static_report.pdf`. Check on the PDF: all 224 values quoted in the text appear in the compiled file, and no missing-key or missing-reference marks. Four projects named buan314_static_report now sit in my Overleaf account; the last one ("final") holds the source of the saved PDF.
+Audits rerun after the changes: the master script (13 steps), the number audit (224 keys, none without a source), the page check in a browser (24 of 24 values, no errors, nothing loaded from outside), and the slides (21 pages, nothing overflowing).
+
+**Files changed:** `report/static/**`, `report/static_report.pdf`, `scripts/10_report_inputs.R`, `documentation/number_audit.md`, `documentation/page_audit.md`, `documentation/postmortem_evidence.md`, `presentation/slides.pdf`, `README.md`, `documentation/prompt_log.md`
+
+## 18. 2026-12-17
+
+**Prompt:** (a screenshot of a command that had been running for 6 minutes 32 seconds) "...? everything good...?"
+
+**What the assistant did:** Explained that its upload script had looked for a button under the wrong name (Overleaf calls it "New project" once a project exists) and then waited out its own time limits. Nothing had been uploaded or changed. It redid the upload step by step and rewrote the script to check for each control before using it.
+
+**Files changed:** none

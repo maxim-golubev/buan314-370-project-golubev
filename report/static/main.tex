@@ -1,7 +1,7 @@
 % Static report. Compile this file in Overleaf (pdfLaTeX).
 % Every result quoted in the text is written as \val{key}; the values are in generated/numbers.tex,
 % which scripts/10_report_inputs.R writes from the files in output/tables. See documentation/number_audit.md.
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -12,7 +12,7 @@
 \usepackage{array}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{float}
-\usepackage[section]{placeins}
+\usepackage{placeins}
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{enumitem}
@@ -26,7 +26,12 @@
 \titlespacing*{\section}{0pt}{12pt}{4pt}
 \titlespacing*{\subsection}{0pt}{8pt}{2pt}
 \setlist{itemsep=2pt,topsep=2pt}
-\renewcommand{\arraystretch}{1.1}
+\renewcommand{\arraystretch}{1.05}
+% Let figures and tables share pages with text, so that none sits alone on a half-empty page.
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.85}\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
 
 % Numbers: \val{key} prints the value registered for the key and stops the compile if the key is missing.
 \makeatletter
@@ -35,9 +40,9 @@
 \makeatother
 \input{generated/numbers}
 
-% A figure from the analysis scripts: file name, caption, label.
-\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=0.84\textwidth]{#1}\caption{#2}\label{#3}\end{figure}}
-\newcommand{\src}{Source: U.S. Bureau of Transportation Statistics, Reporting Carrier On-Time Performance}
+% A figure from the analysis scripts: optional width, file name, caption, label. The full source line and the counts are inside each figure.
+\newcommand{\fig}[4][0.70]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\newcommand{\src}{Source: BTS, Reporting Carrier On-Time Performance}
 
 \begin{document}
 
@@ -75,6 +80,7 @@ Recording: & None. The instructor waived the recorded presentation (course annou
 \input{sections/07_limitations}
 \input{sections/08_next_steps}
 
+\FloatBarrier
 \nocite{*}
 \bibliographystyle{plainurl}
 \bibliography{references}
@@ -83,5 +89,6 @@ Recording: & None. The instructor waived the recorded presentation (course annou
 \input{sections/appendix_a_codebook}
 \input{sections/appendix_b_wrangling}
 \input{sections/appendix_c_ai_use}
+\input{sections/appendix_d_slopes}
 
 \end{document}

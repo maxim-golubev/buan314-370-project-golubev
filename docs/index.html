@@ -121,11 +121,11 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
 
 <section id="problem">
   <h2>The problem</h2>
-  <p>A company in San Diego sends employees to meetings in other cities. A late arrival costs working hours, and for a meeting with a fixed start time it can cost the trip. The travel manager cannot control the airlines but does decide which flights employees may book. The question: when a company books a flight out of San Diego, which flights are likely to arrive late, and by how much?</p>
+  <p>Picture a company in San Diego that sends its employees to meetings in other cities. A late arrival costs working hours, and if the meeting has a fixed start time, it can cost the whole trip. The travel manager cannot control the airlines. But the manager does decide which flights employees may book. So the question is: when a company books a flight out of San Diego, which flights are likely to arrive late, and by how much?</p>
   <div class="statement"><b>Descriptive: what happened?</b> A corporate travel manager at a San Diego company books flights for employees all year. The manager wants to know how often, and by how many minutes, flights departing San Diego International Airport (SAN) arrived late between October 2025 and September 2026, broken down by airline, scheduled departure hour, day of week, month and destination, to learn which kinds of flights to avoid for employee travel.</div>
   <div class="statement"><b>Predictive: what could happen?</b> When an employee's flight is booked, the travel manager knows only the airline, the scheduled departure hour, the month, the day of the week, the distance (miles), and the share of that same flight's trips last month that arrived 15 or more minutes late. From that information, the manager wants to predict (1) the flight's arrival delay in minutes, and (2) whether the flight will arrive 15 or more minutes late, yes or no.</div>
   <div class="statement"><b>Prescriptive: what should be done?</b> Based on these predictions, what booking rule should the company adopt for employee trips to time-critical meetings, in order to minimize the expected employee-hours lost each year to late arrivals without pushing airfare over the travel budget? At least one flight must remain allowed on every route and day.</div>
-  <p>This report answers the first two. The third needs fares and the company's own trips, which these data do not hold.</p>
+  <p>This report answers the first two. The third needs fares and the company's own trips, which these data do not have.</p>
 </section>
 
 <section id="data">
@@ -137,14 +137,14 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
     <div class="tile"><div class="v"><span data-n="q2.median"></span> min</div><div class="l">median delay of a late flight</div></div>
   </div>
   <p>The source is the U.S. Bureau of Transportation Statistics, Reporting Carrier On-Time Performance: every scheduled domestic flight of the larger U.S. airlines, reported by the airlines and published monthly. One row is one scheduled flight. This report covers the <span data-n="n.sched"></span> flights scheduled to leave SAN from October 1, 2025 to September 30, 2026, on <span data-n="n.airlines"></span> airlines to <span data-n="n.dest"></span> destinations. <span data-n="n.cancelled"></span> were cancelled and <span data-n="n.diverted"></span> diverted; they have no arrival delay and are described separately.</p>
-  <p>"Late" means the flight arrived 15 or more minutes after its scheduled arrival time, the definition the Bureau uses. Extreme delays (the longest was <span data-n="q1.max"></span> minutes) are real and were kept. No rows were dropped to improve a result and no missing value was filled in. For each flight, defined as the same airline, flight number and destination, I also computed the share of its trips in the month before that arrived late; that record exists for <span data-n="n.model"></span> of the arrived flights (<span data-n="share.model"></span>).</p>
+  <p>"Late" means the flight arrived 15 or more minutes after its scheduled arrival time, the definition the Bureau uses. Extreme delays (the longest was <span data-n="q1.max"></span> minutes) are real, so I kept them. I did not drop any row to improve a result, and I did not fill in any missing value. For each flight, defined as the same airline, flight number and destination, I also computed the share of its trips in the month before that arrived late; that record exists for <span data-n="n.model"></span> of the arrived flights (<span data-n="share.model"></span>).</p>
 </section>
 
 <section id="findings">
   <h2>Findings</h2>
 
   <h3>How often, and by how much?</h3>
-  <p>About one flight in four arrived late. Most were not late at all: <span data-n="q1.early.share"></span> arrived before their scheduled time, and the median flight arrived <span data-n="q1.median.abs"></span> minutes early. The mean is a delay of <span data-n="q1.mean"></span> minutes because of a long tail: one flight in a hundred arrived at least <span data-n="q1.p99"></span> minutes late.</p>
+  <p>About one flight in four arrived late. But most were not late at all: <span data-n="q1.early.share"></span> arrived before their scheduled time, and the median flight arrived <span data-n="q1.median.abs"></span> minutes early. The mean is a delay of <span data-n="q1.mean"></span> minutes because of a long tail: one flight in a hundred arrived at least <span data-n="q1.p99"></span> minutes late.</p>
   <figure class="fig" id="fig1">
     <p class="fig-num">Figure 1</p>
     <p class="fig-title">Most flights arrived early; one in four arrived 15 or more minutes late</p>
@@ -155,7 +155,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>When a flight was late, why?</h3>
-  <p>A late flight was typically <span data-n="q2.median"></span> minutes late; <span data-n="q2.share60"></span> of late flights were an hour or more late. Over the year <span data-n="q2.cause.lateaircraft"></span> of the late minutes were attributed to a late-arriving aircraft: the plane came in late from its previous flight. That share grows from <span data-n="q2.la.morning"></span> in the morning to <span data-n="q2.la.evening"></span> in the evening. Delays pass from one flight to the next as the day goes on. The causes are the airlines' own classification.</p>
+  <p>A late flight was typically <span data-n="q2.median"></span> minutes late; <span data-n="q2.share60"></span> of late flights were an hour or more late. Over the year <span data-n="q2.cause.lateaircraft"></span> of the late minutes were attributed to a late-arriving aircraft: the plane came in late from its previous flight. That share grows from <span data-n="q2.la.morning"></span> in the morning to <span data-n="q2.la.evening"></span> in the evening. In other words, delays are passed from one flight to the next as the day goes on. One caution, though: the causes are the airlines' own classification.</p>
   <figure class="fig" id="fig2">
     <p class="fig-num">Figure 2</p>
     <p class="fig-title">In the afternoon and evening, most late minutes come from an aircraft that arrived late</p>
@@ -166,7 +166,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>Does the departure hour matter?</h3>
-  <p>More than anything else I looked at. <span data-n="hr.low.share"></span> of flights scheduled in the <span data-n="hr.low.label"></span> hour arrived late. From 1 PM to 8 PM the share stays between <span data-n="hr.1to8.min"></span> and <span data-n="hr.1to8.max"></span>. I expected it to keep rising until the last departure; it drops to <span data-n="hr.22.share"></span> at 10 PM. Switch the measure to see that the typical flight is on time or early at every hour: the hours differ in how often things go wrong, more than in what a normal flight looks like.</p>
+  <p>Yes, more than anything else I looked at. <span data-n="hr.low.share"></span> of flights scheduled in the <span data-n="hr.low.label"></span> hour arrived late. From 1 PM to 8 PM the share stays between <span data-n="hr.1to8.min"></span> and <span data-n="hr.1to8.max"></span>. I expected it to keep rising until the last departure of the night. It does not: it drops to <span data-n="hr.22.share"></span> at 10 PM. Switch the measure to see that the typical flight is on time or early at every hour: the hours differ in how often things go wrong, more than in what a normal flight looks like.</p>
   <figure class="fig" id="fig3">
     <p class="fig-num">Figure 3 · interactive</p>
     <p class="fig-title">Late <span data-n="hr.low.share"></span> of the time at 6 AM, about a third of the time from 1 PM to 8 PM</p>
@@ -179,7 +179,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>Do the airlines differ?</h3>
-  <p>By a factor of two. Southwest, which flies <span data-n="air.wn.flightshare"></span> of the flights, had <span data-n="air.southwest.share"></span> late; Delta had <span data-n="air.delta.share"></span>. An airline's share reflects where and when it flies as well as how it is run, which the models below separate.</p>
+  <p>By a factor of two. Southwest, which flies <span data-n="air.wn.flightshare"></span> of the flights, had <span data-n="air.southwest.share"></span> late; Delta had <span data-n="air.delta.share"></span>. I would be careful here, though, because an airline's share reflects where and when it flies as well as how it is run. The models below try to separate these.</p>
   <figure class="fig" id="fig4">
     <p class="fig-num">Figure 4</p>
     <p class="fig-title">Southwest and Frontier flights were late twice as often as Delta flights</p>
@@ -190,7 +190,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>Do the month and the day matter?</h3>
-  <p>The best month was <span data-n="mon.best.label"></span> (<span data-n="mon.best.share"></span> late) and the worst <span data-n="mon.worst.label"></span> (<span data-n="mon.worst.share"></span>). But days differ far more than months: on <span data-n="q5.days40"></span> of <span data-n="n.days"></span> days more than 40% of flights were late, and the worst day was <span data-n="q5.worstday.date"></span> (<span data-n="q5.worstday.share"></span> of <span data-n="q5.worstday.n"></span> flights). Much of the risk sits in bad days that cannot be known at booking. Highlight a day of the week to see the weekly pattern inside the spread: Saturday (<span data-n="wd.sat.share"></span> late over the year), Tuesday (<span data-n="wd.tue.share"></span>) and Wednesday (<span data-n="wd.wed.share"></span>) were the best days, Friday (<span data-n="wd.fri.share"></span>) the worst.</p>
+  <p>The best month was <span data-n="mon.best.label"></span> (<span data-n="mon.best.share"></span> late) and the worst <span data-n="mon.worst.label"></span> (<span data-n="mon.worst.share"></span>). But days differ far more than months: on <span data-n="q5.days40"></span> of <span data-n="n.days"></span> days more than 40% of flights were late, and the worst day was <span data-n="q5.worstday.date"></span> (<span data-n="q5.worstday.share"></span> of <span data-n="q5.worstday.n"></span> flights). So much of the risk sits in bad days, which nobody can know about at booking. Highlight a day of the week to see the weekly pattern inside the spread: Saturday (<span data-n="wd.sat.share"></span> late over the year), Tuesday (<span data-n="wd.tue.share"></span>) and Wednesday (<span data-n="wd.wed.share"></span>) were the best days, Friday (<span data-n="wd.fri.share"></span>) the worst.</p>
   <figure class="fig" id="fig5">
     <p class="fig-num">Figure 5 · interactive</p>
     <p class="fig-title">Summer was worst: in August, <span data-n="q5.days40.aug"></span> of 31 days had over 40% of flights late</p>
@@ -202,7 +202,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>Does the destination matter?</h3>
-  <p>One destination stands apart. San Francisco had <span data-n="dest.sfo.share"></span> of its <span data-n="dest.sfo.n"></span> flights arrive late; the next highest of the 15 busiest destinations was Austin at <span data-n="dest.aus.share"></span>. For a trip to the Bay Area, San Jose (<span data-n="dest.sjc.share"></span>) and Oakland (<span data-n="dest.oak.share"></span>) were late far less often. Distance by itself says almost nothing (correlation <span data-n="q8.r.late"></span> with arriving late).</p>
+  <p>One destination stands apart. San Francisco had <span data-n="dest.sfo.share"></span> of its <span data-n="dest.sfo.n"></span> flights arrive late; the next highest of the 15 busiest destinations was Austin at <span data-n="dest.aus.share"></span>. For a trip to the Bay Area, San Jose (<span data-n="dest.sjc.share"></span>) and Oakland (<span data-n="dest.oak.share"></span>) were late far less often. Distance by itself says almost nothing, which surprised me a little (correlation <span data-n="q8.r.late"></span> with arriving late).</p>
   <figure class="fig" id="fig6">
     <p class="fig-num">Figure 6</p>
     <p class="fig-title">Flights to San Francisco were late <span data-n="dest.sfo.share"></span> of the time, far more than to any other busy destination</p>
@@ -213,7 +213,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>Does a flight's record last month carry over?</h3>
-  <p>Yes, and it is the most useful thing a manager can look up. Flights whose late share the month before was under 10% arrived late <span data-n="prev.b1.share"></span> of the time; flights at 50% or more, <span data-n="prev.b6.share"></span>. Across <span data-n="q9.fm.n"></span> flight-months the correlation is <span data-n="q9.fm.r"></span>. Switch airlines on and off to check that the relation holds inside each one and is not just a difference between airlines.</p>
+  <p>Yes, and I believe it is the most useful thing a manager can look up. Flights whose late share the month before was under 10% arrived late <span data-n="prev.b1.share"></span> of the time; flights at 50% or more, <span data-n="prev.b6.share"></span>. Across <span data-n="q9.fm.n"></span> flight-months the correlation is <span data-n="q9.fm.r"></span>. Switch airlines on and off to check that the relation holds inside each one and is not just a difference between airlines.</p>
   <figure class="fig" id="fig7">
     <p class="fig-num">Figure 7 · interactive</p>
     <p class="fig-title">Flights that were often late last month were often late again this month</p>
@@ -226,7 +226,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>Does the time-of-day pattern hold for every airline and every month?</h3>
-  <p>In every month, but not for every airline. Before noon <span data-n="ba.southwest.before"></span> of Southwest's flights were late; from noon on, <span data-n="ba.southwest.after"></span>. Frontier's gap is <span data-n="ba.frontier.gap"></span> points. For SkyWest, Alaska, United, Delta and American it is between <span data-n="ba.others.gap.min"></span> and <span data-n="ba.others.gap.max"></span> points. So "avoid afternoon flights" is mostly a statement about two airlines.</p>
+  <p>In every month, but not for every airline. Before noon <span data-n="ba.southwest.before"></span> of Southwest's flights were late; from noon on, <span data-n="ba.southwest.after"></span>. Frontier's gap is <span data-n="ba.frontier.gap"></span> points. For SkyWest, Alaska, United, Delta and American it is between <span data-n="ba.others.gap.min"></span> and <span data-n="ba.others.gap.max"></span> points. So "avoid afternoon flights" is really a statement about two airlines more than about the afternoon.</p>
   <figure class="fig" id="fig8">
     <p class="fig-num">Figure 8</p>
     <p class="fig-title">From 1 PM to 8 PM over <span data-n="q10.wn.1to8.min"></span> of Southwest flights were late; Delta never passed <span data-n="q10.delta.max"></span> at any hour</p>
@@ -249,7 +249,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   </figure>
 
   <h3>The correlation matrix</h3>
-  <p>Among the variables known at booking, the same flight's late share last month has the strongest correlation with both targets: <span data-n="cor.late.prev"></span> with arriving late and <span data-n="cor.delay.prev"></span> with the minutes of delay. These are weak to moderate, which sets a ceiling on what the models can do. The departure delay correlates <span data-n="cor.delay.dep"></span> with the arrival delay, but it is known only after the plane leaves and can never be used at booking.</p>
+  <p>Among the variables known at booking, the same flight's late share last month has the strongest correlation with both targets: <span data-n="cor.late.prev"></span> with arriving late and <span data-n="cor.delay.prev"></span> with the minutes of delay. These correlations are weak to moderate, which sets a ceiling on what the models can do. The departure delay correlates <span data-n="cor.delay.dep"></span> with the arrival delay, but it is known only after the plane leaves and can never be used at booking.</p>
   <figure class="fig" id="fig10">
     <p class="fig-num">Figure 10</p>
     <p class="fig-title">Nothing known at booking is strongly related to lateness; last month's record comes closest</p>
@@ -267,7 +267,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   <p>Two ordinary linear regressions estimate lateness at booking from five things known then: the same flight's late share last month, the time of day, the airline, the month and the day of the week. Model 1 predicts the arrival delay in minutes. Model 2 predicts whether the flight arrives late; for a yes-or-no target this is a linear probability model, and its prediction is read as a probability. Both are fitted on the <span data-n="n.model"></span> arrived flights that have a prior-month record, and their fit is measured on those same flights, which flatters them somewhat.</p>
 
   <h3>Model 1: arrival delay in minutes</h3>
-  <p>A flight whose late share last month was 10 percentage points higher is predicted to arrive <span data-n="m1.prev10"></span> minutes later. An afternoon flight is predicted <span data-n="m1.a.afternoon"></span> minutes later than a morning one; a Tuesday flight <span data-n="m1.a.tue"></span> minutes earlier than a Monday one. But R-squared is <span data-n="m1.r2"></span>: the model accounts for about <span data-n="m1.r2.pct"></span> of the variation, and its typical error is <span data-n="m1.rmse"></span> minutes. It cannot say how many minutes late a particular flight will be.</p>
+  <p>A flight whose late share last month was 10 percentage points higher is predicted to arrive <span data-n="m1.prev10"></span> minutes later. An afternoon flight is predicted <span data-n="m1.a.afternoon"></span> minutes later than a morning one; a Tuesday flight <span data-n="m1.a.tue"></span> minutes earlier than a Monday one. But R-squared is <span data-n="m1.r2"></span>: the model accounts for about <span data-n="m1.r2.pct"></span> of the variation, and its typical error is <span data-n="m1.rmse"></span> minutes. Honestly, it cannot say how many minutes late a particular flight will be.</p>
   <figure class="fig" id="fig11">
     <p class="fig-num">Figure 11</p>
     <p class="fig-title">The minutes model predicts between <span data-n="m1.pred.min"></span> and <span data-n="m1.pred.max"></span> minutes, while real delays reach <span data-n="q1.max"></span></p>
@@ -278,7 +278,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
 
   <h3>Model 2: late or not</h3>
   <p>A flight whose late share last month was 10 percentage points higher has a predicted probability of arriving late that is <span data-n="m2.prev10"></span> points higher. Against a morning flight the probability is <span data-n="m2.a.afternoon"></span> points higher in the afternoon and <span data-n="m2.a.evening"></span> in the evening. Against Southwest, Delta is <span data-n="m2.a.delta"></span> points lower: far less than the raw gap of <span data-n="air.gap.wn.dl"></span> points, because part of what looks like an airline difference is a difference in which flights the airlines run.</p>
-  <p>With 0.5 as the cutoff, the model classifies <span data-n="m2.acc"></span> of flights correctly; always guessing "not late" would be right <span data-n="m2.base"></span> of the time. It catches only <span data-n="m2.caught"></span> of the <span data-n="m2.late"></span> late flights. <span data-n="m2.below0"></span> predictions (<span data-n="m2.outside.share"></span>) are below 0 and <span data-n="m2.above1"></span> are above 1; they are reported as they are. As a risk score, though, it sorts flights well: flights it rated between 0.1 and 0.2 were late <span data-n="band3.actual"></span> of the time, and flights rated 0.6 or more, <span data-n="band8.actual"></span>.</p>
+  <p>With 0.5 as the cutoff, the model classifies <span data-n="m2.acc"></span> of flights correctly; always guessing "not late" would be right <span data-n="m2.base"></span> of the time. It catches only <span data-n="m2.caught"></span> of the <span data-n="m2.late"></span> late flights. <span data-n="m2.below0"></span> predictions (<span data-n="m2.outside.share"></span>) are below 0 and <span data-n="m2.above1"></span> are above 1; I report them as they are. As a risk score, though, it sorts flights well: flights it rated between 0.1 and 0.2 were late <span data-n="band3.actual"></span> of the time, and flights rated 0.6 or more, <span data-n="band8.actual"></span>.</p>
   <figure class="fig" id="fig12">
     <p class="fig-num">Figure 12</p>
     <p class="fig-title">Late flights get higher predicted probabilities, but the two groups overlap heavily</p>
@@ -348,7 +348,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
   <h2>Limits and next steps</h2>
   <p><b>One airport, one year.</b> A pattern by month cannot be told apart from what happened in those particular months.</p>
   <p><b>Who is missing.</b> Airlines that do not report, international flights, and in the models the <span data-n="n.norecord"></span> arrived flights with no prior-month record, which were late more often (<span data-n="q12.norec.share"></span> against <span data-n="q12.rec.share"></span>). Southwest is under-represented in the models: its flights have a record <span data-n="cov.southwest"></span> of the time.</p>
-  <p><b>Timing.</b> A ticket bought weeks ahead is bought before last month's record is complete and published. A manager using public data would work from an older month than the models did.</p>
+  <p><b>Timing.</b> A ticket bought weeks ahead is bought before last month's record is complete and published. A manager using public data would have to work from an older month than the models did, and I believe the relation would be weaker.</p>
   <p><b>Association, not cause.</b> Evening flights were late more often; the data do not show that moving a trip to the morning would have made it arrive on time.</p>
   <p><b>Judged on their own data.</b> Each model's fit was measured on the flights it was fitted to. The minutes model is also sensitive to a few very long delays: without the top 1%, <span data-n="sens.flips"></span> of its <span data-n="n.slopes"></span> slopes change sign.</p>
   <p><b>Next.</b> Test the models on months they have not seen, rebuild the main predictor from a month that is known at booking, add a fallback record by airline and route, and use a method made for yes-or-no outcomes (BUAN 381). The prescriptive question needs fares by route and time of day, the company's own trips, and a value for an employee-hour lost.</p>
@@ -356,7 +356,7 @@ footer { padding: 22px 0 40px; color: var(--ink2); font-size: 13.5px; }
 
 <section id="ai">
   <h2>AI-use statement</h2>
-  <p>I used Claude Code (Anthropic), running the Claude Opus 5.5 and Claude Fable 5.2 models, throughout the project, and the Hemmingway writing model once, to reword the three problem statements; its output contained factual errors and was corrected against the data. Claude Code wrote and ran every script, built the figures, the tables, this page and the LaTeX report, and kept the logs. At my request it also made many of the analyst's choices and drafted text for me to review; each of those documents says so.</p>
+  <p>I used Claude Code (Anthropic), running the Claude Opus 5.5 and Claude Fable 5.2 models, throughout the project, and the Hemmingway writing model once, to reword the three problem statements; its output contained factual errors and was corrected against the data. Claude Code wrote and ran every script, built the figures, the tables, this page and the LaTeX report, and kept the logs. At my request it also made many of the analyst's choices and wrote the text, including the text of both reports, which it wrote in my voice from a style guide built on my own writing. Each of those documents says so.</p>
   <p>How the work was checked: <span data-n="n.tests"></span> automatic tests guard the data; three predictions of each model were worked out by hand and matched the scripts; every number in this page and in the static report is written in by a script from the output tables; the data in this page were compared with those tables when the page was built; and the whole analysis reruns from the raw files with one command. The full record of prompts, including the assistant's mistakes, is <a href="https://github.com/maxim-golubev/buan314-370-project-golubev/blob/main/documentation/prompt_log.md">documentation/prompt_log.md</a>.</p>
 </section>
 
