@@ -36,7 +36,7 @@ You need R (version 4.6.1 was used) and an internet connection for the first run
 2. Run `Rscript install_packages.R`. It installs the package versions listed in `documentation/software_versions.csv` (`tidyverse`, `digest`, `jsonlite`, `scales`).
 3. Run `Rscript run_all.R`.
 
-The master script runs the twelve numbered scripts in order, each in a fresh R session, and prints each step as it finishes. It rebuilds the processed data, every table and figure, the generated documents, the tables and numbers of the LaTeX report, and the data inside the interactive report. **Run time:** about one and a half minutes on a laptop once the BTS files are there; the first run also downloads about 390 MB. Versions used: [`documentation/software_versions.txt`](documentation/software_versions.txt). Result of a run on a fresh copy of the repository: [`documentation/fresh_copy_test.md`](documentation/fresh_copy_test.md).
+The master script runs the thirteen numbered scripts in order, each in a fresh R session, and prints each step as it finishes. It rebuilds the processed data, every table and figure, the generated documents, the tables and numbers of the LaTeX report, the data inside the interactive report and the numbers on the slides. **Run time:** about one minute on a laptop once the BTS files are there; the first run also downloads about 390 MB. Versions used: [`documentation/software_versions.txt`](documentation/software_versions.txt). Result of a run on a fresh copy of the repository: [`documentation/fresh_copy_test.md`](documentation/fresh_copy_test.md).
 
 ## Folders
 | Folder | What is in it |
@@ -47,7 +47,7 @@ The master script runs the twelve numbered scripts in order, each in a fresh R s
 | `output/tables/`, `output/figures/` | Every table (CSV) and figure (PNG and PDF) the scripts produce |
 | `report/static/` | LaTeX source of the static report; `generated/` holds the tables and numbers the scripts write |
 | `docs/` | The interactive report, one HTML file |
-| `presentation/` | Slides |
+| `presentation/` | Slides: the source, the filled-in HTML and the PDF |
 | `documentation/` | Proposal, provenance, audit, codebook, wrangling log, exploration plan, model plan, results and interpretation, interactive plan, audits of both reports, software versions, prompt log, postmortem |
 | `scratch/` | Run logs and trials; not kept in the repository |
 
@@ -66,8 +66,9 @@ The master script runs the twelve numbered scripts in order, each in a fresh R s
 | 10 | `scripts/10_report_inputs.R` | Builds the register of every number the two reports quote, the LaTeX tables, the copies of the figures and the zip for Overleaf; audits the numbers in the report text | `output/tables/*.csv`, `san_flights_clean.rds`, `report/static/` | `output/tables/10_report_numbers.csv`, `report/static/generated/`, `report/static/figures/`, `documentation/number_audit.md`, `report/overleaf_upload.zip` | tidyverse, jsonlite |
 | 11 | `scripts/11_page_data.R` | Builds the data each view of the interactive report needs and writes them into the page; checks them against the output tables | `san_flights_clean.rds`, `output/tables/*.csv`, `docs/index.html` | the data block in `docs/index.html`, `output/tables/11_*.csv`, a section of `documentation/wrangling_log.md` | tidyverse, jsonlite |
 | 12 | `scripts/12_versions.R` | Records the version of R and of every package the scripts load | the scripts | `documentation/software_versions.txt` and `.csv` | none |
+| 13 | `scripts/13_slides.R` | Fills in the numbers on the slides from the same register of numbers | `presentation/slides_source.html`, `output/tables/10_report_numbers.csv` | `presentation/slides.html` (printed to `presentation/slides.pdf` from a browser) | none |
 | - | `scripts/00_style.R` | Labels, colors and figure style shared by scripts 7 to 11 (loaded by them, not run on its own) | - | `output/tables/00_palette.json` | tidyverse, jsonlite |
-| - | `run_all.R` | Master script: runs scripts 1 to 12 in order | - | run logs in `scratch/` | none |
+| - | `run_all.R` | Master script: runs scripts 1 to 13 in order | - | run logs in `scratch/` | none |
 | - | `install_packages.R` | Installs the recorded package versions | `documentation/software_versions.csv` | - | remotes (installed if missing) |
 
 ## AI use
