@@ -18,3 +18,5 @@ credentials*
 # renv library (lockfile is committed)
 renv/library/
 renv/staging/
+# Zip made for uploading to Overleaf (rebuilt by scripts/10_report_inputs.R)
+report/*.zip

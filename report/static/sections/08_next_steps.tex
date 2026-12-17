@@ -1,0 +1,12 @@
+\section{Next steps}
+
+\textbf{Testing and improving the predictions (BUAN 381).} The first step is an honest test: fit the models on the earlier months and measure them on later months they have not seen. The second is to rebuild the main predictor from a month that is really known at booking, and to add a fallback record by airline and route for flights whose number is new, which would bring Southwest fully into the models. The third is a method made for yes-or-no outcomes, which keeps predictions between 0 and 1, and a cutoff chosen for the decision at hand in place of 0.5. More years of data would separate the season from the year.
+
+\textbf{The prescriptive statement.} Based on these predictions, what booking rule should the company adopt for employee trips to time-critical meetings, in order to minimize the expected employee-hours lost each year to late arrivals without pushing airfare over the travel budget, with at least one flight allowed on every route and day?
+
+\begin{itemize}
+\item \textbf{The decision:} the booking rule, for example the latest allowed departure hour or the highest allowed predicted risk.
+\item \textbf{The objective:} the fewest expected employee-hours lost to late arrivals in a year.
+\item \textbf{The constraints:} the travel budget, and at least one allowed flight on every route and day.
+\item \textbf{The further data it needs:} fares by route, airline and time of day (BTS publishes route-level fares in its Origin and Destination Survey); the company's own trips, with which meetings were time-critical; and a value for an employee-hour lost. None of these are in the on-time data.
+\end{itemize}

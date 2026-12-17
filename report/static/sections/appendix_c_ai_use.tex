@@ -1,0 +1,12 @@
+\section{AI-use statement}
+
+% MAXIM: this statement must be true on the day you submit. Read it, correct anything that is not
+% accurate, and add in your own words how you checked the assistant's work.
+
+\textbf{Which assistants.} I used Claude Code (Anthropic), running the Claude Opus 5.5 and Claude Fable 5.2 models, throughout the project. I used the Hemmingway writing model once, to reword the three problem statements; its output contained factual errors and was corrected against the data.
+
+\textbf{What I used them for.} Claude Code wrote and ran every script in the repository: downloading and checking the data, cleaning, the codebook, the tests, the exploration tables, the figures, the two models, the tables and numbers in this report, the interactive report and the slides. It also set up the repository and kept the logs. At my request it made many of the analyst's choices as well and drafted text for me to review: the exploration plan with its expectations, the choice of predictors, the reading of the results and the first draft of this report. Each of those documents says so, and the prompt log records every prompt.
+
+\textbf{How the work was checked.} The data are guarded by \val{n.tests} automatic tests, including a recomputation by hand of the prior-month record for a random sample of flights. Three predictions of each model were worked out by hand from the fitted equation and matched the script's output. Every number in this report is filled in by a script from the output tables, with a record of the file and cell it comes from (\texttt{documentation/number\_audit.md}). The whole analysis was rerun from the raw files with one command and reproduced the same tables and figures. Mistakes by the assistant that these checks caught are listed in the prompt log.
+
+The full record is \texttt{documentation/prompt\_log.md} in the repository.

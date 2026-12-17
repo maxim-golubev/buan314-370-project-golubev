@@ -1,0 +1,87 @@
+% Static report. Compile this file in Overleaf (pdfLaTeX).
+% Every result quoted in the text is written as \val{key}; the values are in generated/numbers.tex,
+% which scripts/10_report_inputs.R writes from the files in output/tables. See documentation/number_audit.md.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.1}
+
+% Numbers: \val{key} prints the value registered for the key and stops the compile if the key is missing.
+\makeatletter
+\newcommand{\setval}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\DeclareRobustCommand{\val}[1]{\@ifundefined{val@#1}{\PackageError{report}{Number key '#1' is not defined}{Run scripts/10_report_inputs.R}}{\csname val@#1\endcsname}}
+\makeatother
+\input{generated/numbers}
+
+% A figure from the analysis scripts: file name, caption, label.
+\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=0.84\textwidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\src}{Source: U.S. Bureau of Transportation Statistics, Reporting Carrier On-Time Performance}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\LARGE\bfseries Which Flights Out of San Diego Arrive Late?\par}
+\vspace{0.4cm}
+{\large Late arrivals on flights departing San Diego International Airport,\\ October 2025 to September 2026\par}
+\vspace{1.6cm}
+{\large Maxim Golubev\par}
+\vspace{0.3cm}
+BUAN 314: Descriptive Analytics and Data Management\\
+Dr.\ Steven Levkoff, University of San Diego\\
+Fall 2026\par
+\vspace{0.3cm}
+December 2026\par
+\vspace{1.8cm}
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+Repository: & \url{https://github.com/maxim-golubev/buan314-370-project-golubev} \\
+Interactive report: & \url{https://maxim-golubev.github.io/buan314-370-project-golubev/} \\
+Recording: & None. The instructor waived the recorded presentation (course announcement, December 9, 2026). \\
+\end{tabular}
+\vfill
+{\small A report for the corporate travel manager of a San Diego company.\par}
+\end{titlepage}
+
+\input{sections/00_summary}
+\input{sections/01_problem}
+\input{sections/02_data}
+\input{sections/03_preparation}
+\input{sections/04_exploration}
+\input{sections/05_models}
+\input{sections/06_findings}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
+
+\nocite{*}
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix_a_codebook}
+\input{sections/appendix_b_wrangling}
+\input{sections/appendix_c_ai_use}
+
+\end{document}

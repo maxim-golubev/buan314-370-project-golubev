@@ -6,7 +6,7 @@
 # Packages needed by the scripts: tidyverse, digest, jsonlite.
 steps <- c("scripts/01_download.R", "scripts/02_extract_san.R", "scripts/03_audit.R", "scripts/04_clean.R",
            "scripts/05_codebook.R", "scripts/06_validate.R", "scripts/07_explore.R", "scripts/08_figures.R",
-           "scripts/09_models.R")
+           "scripts/09_models.R", "scripts/10_report_inputs.R")
 stopifnot(file.exists("run_all.R"), all(file.exists(steps)))   # must be run from the project folder
 dir.create("scratch", showWarnings = FALSE)
 t0 <- Sys.time()

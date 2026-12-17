@@ -1,0 +1,14 @@
+\section{Preparing the data}
+
+Every change to the data was made by a script, and each one is recorded in the wrangling log (Appendix~B). No row was dropped from the analysis file to make a result look better, and no missing value was filled in. These are the decisions that matter for reading the results.
+
+\begin{enumerate}
+\item \textbf{Only flights departing SAN.} The \val{n.files} files hold \val{n.us13} U.S. flights; \val{n.san13} of them depart SAN. \emph{Reason:} the scope of the question.
+\item \textbf{September 2025 is used only as history.} Its \val{n.sep25} SAN flights give October flights a prior-month record and are then left out, which leaves \val{n.sched} flights. \emph{Reason:} the study period is twelve full months.
+\item \textbf{Cancelled and diverted flights stay in the file but have no arrival delay.} The \val{n.cancelled} cancelled and \val{n.diverted} diverted flights are counted and described (Section~\ref{sec:missing}), and every statement about lateness rests on the \val{n.arrived} flights that arrived. \emph{Reason:} BTS records no arrival delay for them, and inventing one would be a guess.
+\item \textbf{Extreme delays are kept as they are.} The longest delay is \val{q1.max} minutes. The top 1\% of flights (\val{top1.n} flights, \val{top1.cutoff} minutes or more) account for \val{top1.minutes.share} of all minutes of lateness. \emph{Reason:} they are real events that an employee could be caught in. Where they could drive a result, I report it with and without them.
+\item \textbf{Two small airlines are grouped.} Hawaiian and Spirit, each with fewer than 1,000 flights in the period, are shown together as ``Other'' (\val{air.other.n} arrived flights). \emph{Reason:} groups that small give unstable percentages.
+\item \textbf{A prior-month record is built for each flight.} For a flight, defined as the same airline, flight number and destination, I computed the share of its trips in the previous calendar month that arrived 15 or more minutes late, when it made at least five trips that month. The record exists for \val{n.model} of the \val{n.arrived} arrived flights (\val{share.model}) and is left missing for the other \val{n.norecord}. \emph{Reason:} it is the one piece of a flight's own history that a manager could look up before booking.
+\end{enumerate}
+
+A set of \val{n.tests} automatic tests guards the analysis file, including a recomputation by hand of the prior-month record for a random sample of flights. All \val{n.tests} pass.

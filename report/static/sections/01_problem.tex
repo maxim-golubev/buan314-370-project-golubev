@@ -1,0 +1,13 @@
+\section{Business problem}
+
+A company in San Diego sends employees to meetings in other cities. When a flight arrives late, the employee loses working hours, and for a meeting with a fixed start time the trip can fail altogether. The corporate travel manager writes the travel policy, which says which flights employees may book. The manager cannot control the airlines, but can control the choice among flights: the airline, the departure time and the day.
+
+The question behind this project is: when a company books an employee's flight out of San Diego, which flights are likely to arrive late, and by how much? I framed it in three ways.
+
+\textbf{Descriptive (what happened?).} A corporate travel manager at a San Diego company books flights for employees all year. The manager wants to know how often, and by how many minutes, flights departing San Diego International Airport (SAN) arrived late between October 2025 and September 2026, broken down by airline, scheduled departure hour, day of week, month and destination, to learn which kinds of flights to avoid for employee travel.
+
+\textbf{Predictive (what could happen?).} When an employee's flight is booked, the travel manager knows only the airline, the scheduled departure hour, the month, the day of the week, the distance (miles), and the share of that same flight's trips last month that arrived 15 or more minutes late. From that information, the manager wants to predict (1) the flight's arrival delay in minutes, where a negative number means it arrived early (the regression problem), and (2) whether the flight will arrive 15 or more minutes late, yes or no (the classification problem).
+
+\textbf{Prescriptive (what should be done?).} Based on these predictions, what booking rule (for example, ``allow only flights scheduled to leave before 6 PM,'' or ``allow only flights with less than a 20\% predicted chance of arriving 15 or more minutes late'') should the company adopt for employee trips to time-critical meetings, in order to minimize the expected employee-hours lost each year to late arrivals without pushing airfare over the travel budget? At least one flight must remain allowed on every route and day.
+
+This report takes up the first two. Sections 4 and 5 answer the descriptive and the predictive statements. The prescriptive statement needs data this project does not have, and Section 8 says what it would take.

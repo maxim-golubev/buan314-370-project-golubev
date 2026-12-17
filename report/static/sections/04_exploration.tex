@@ -1,0 +1,84 @@
+\section{Exploratory analysis}
+
+I wrote twelve sub-questions, each tied to a phrase of the descriptive statement, and wrote down what I expected before looking (the full plan is in the repository, \texttt{documentation/eda\_plan.md}). This section follows the questions. ``Late'' always means that the flight arrived 15 or more minutes after its scheduled arrival time, the definition BTS uses. Percentages are shares of the \val{n.arrived} flights that arrived unless a different count is given.
+
+\subsection{How often, and by how many minutes, did flights arrive late?}
+
+About one flight in four arrived late: \val{q1.late.share}, or \val{q1.late.n} of \val{n.arrived} flights. Most flights were not late at all. \val{q1.early.share} arrived before their scheduled time, and the median flight arrived \val{q1.median.abs} minutes early (Figure~\ref{fig:dist}). The mean is a delay of \val{q1.mean} minutes, well above the median, because the distribution has a long right tail: one flight in ten arrived at least \val{q1.p90} minutes late, one in a hundred at least \val{q1.p99} minutes late, and the longest delay was \val{q1.max} minutes, about \val{q1.max.hours} hours. For the travel manager the median is the better description of a normal day and the tail is the risk.
+
+\fig{fig01_delay_distribution.pdf}{Distribution of the arrival delay. Delays beyond the plotted range are counted in the end bars. \src; \val{n.arrived} arrived flights departing SAN, Oct 2025 to Sep 2026.}{fig:dist}
+
+\subsection{When a flight was late, how late was it, and what reason was reported?}
+
+Among the \val{q1.late.n} late flights the median delay was \val{q2.median} minutes and the mean \val{q2.mean} minutes; \val{q2.share60} were an hour or more late and \val{q2.share120} two hours or more. Airlines report how many minutes of each late arrival belong to each of five causes. Over the year, \val{q2.cause.lateaircraft} of the late minutes were attributed to a late-arriving aircraft, meaning the plane came in late from its previous flight. The airline itself accounted for \val{q2.cause.carrier}, the air traffic system for \val{q2.cause.nas}, weather for \val{q2.cause.weather} and security for \val{q2.cause.security}.
+
+The mix changes through the day (Figure~\ref{fig:causes}). In the morning a late-arriving aircraft explains \val{q2.la.morning} of the late minutes; in the evening, \val{q2.la.evening}. Delays pass from one flight to the next as the day goes on. One caution: the causes are the airlines' own classification, so the split is only as good as their reporting.
+
+\fig{fig02_causes_by_time_of_day.pdf}{Reported cause of the minutes of delay, by time of scheduled departure. \src; \val{q1.late.n} flights departing SAN that arrived 15 or more minutes late, Oct 2025 to Sep 2026.}{fig:causes}
+
+\subsection{Does the scheduled departure hour matter?}
+
+It matters more than anything else I looked at. \val{hr.low.share} of flights scheduled in the \val{hr.low.label} hour arrived late. The share rises through the morning, passes \val{hr.12.share} at noon, and stays between \val{hr.1to8.min} and \val{hr.1to8.max} from 1 PM to 8 PM, with the highest value in the \val{hr.peak.label} hour (\val{hr.peak.share}; Figure~\ref{fig:hour}). I expected it to keep rising until the last departure. It does not: it drops to \val{hr.21.share} at 9 PM and \val{hr.22.share} at 10 PM. A possible reason is the kind of flight that leaves last: \val{night.long.share} of the 9 and 10 PM departures fly 2,000 miles or more, against \val{evening.long.share} of the 6 to 8 PM departures, and a long flight has more time in the air to make up a late start. The data do not show that this is the reason. Grouped into blocks, \val{blk.morning.share} of morning flights (6 to 9 AM, \val{blk.morning.n} flights) were late against \val{blk.evening.share} of evening flights (6 to 8 PM, \val{blk.evening.n} flights).
+
+\fig{fig03_late_share_by_hour.pdf}{Share of flights arriving late, by hour of scheduled departure. \src; \val{n.arrived} arrived flights departing SAN, Oct 2025 to Sep 2026.}{fig:hour}
+
+\subsection{Do the airlines differ?}
+
+Yes, by a factor of two (Figure~\ref{fig:airline}). Southwest, which flies \val{air.wn.flightshare} of the flights, had \val{air.southwest.share} late (\val{air.southwest.n} flights), and Frontier \val{air.frontier.share} (\val{air.frontier.n}). Delta had \val{air.delta.share} late (\val{air.delta.n} flights), a gap of \val{air.gap.wn.dl} percentage points from Southwest. SkyWest, Alaska, JetBlue, United and American lie between \val{air.american.share} and \val{air.skywest.share}. An airline's share reflects where and when it flies as well as how it is run. Sections~\ref{sec:within} and~\ref{sec:models} separate these.
+
+\fig{fig04_late_share_by_airline.pdf}{Share of flights arriving late, by airline. \src; \val{n.arrived} arrived flights departing SAN, Oct 2025 to Sep 2026.}{fig:airline}
+
+\subsection{Do the month and the day matter?}
+
+The best month was \val{mon.best.label} (\val{mon.best.share} late) and the worst \val{mon.worst.label} (\val{mon.worst.share}). June through September were the four worst months. One year of data cannot separate a summer pattern from events particular to this summer.
+
+Days differ far more than months do (Figure~\ref{fig:daily}). On the median day \val{q5.day.median} of flights were late, yet on \val{q5.days40} of the \val{n.days} days more than 40\% were, \val{q5.days40.aug} of them in August. The worst day was \val{q5.worstday.date}, when \val{q5.worstday.share} of \val{q5.worstday.n} flights arrived late. Much of the risk is therefore concentrated in bad days that cannot be known at booking. By day of the week, Saturday (\val{wd.sat.share}), Tuesday (\val{wd.tue.share}) and Wednesday (\val{wd.wed.share}) were the best days, and Friday (\val{wd.fri.share}), Thursday (\val{wd.thu.share}), Sunday (\val{wd.sun.share}) and Monday (\val{wd.mon.share}) the worst: a gap of \val{wd.gap} percentage points between the best and the worst day, wider than I expected.
+
+\fig{fig05_daily_late_share_by_month.pdf}{Share of flights arriving late on each day, grouped by month. Each dot is one day. \src; \val{n.days} days and \val{n.arrived} arrived flights departing SAN, Oct 2025 to Sep 2026.}{fig:daily}
+
+\subsection{Does the destination matter?}
+
+One destination stands apart. Among the 15 busiest destinations, which take \val{q7.top15.flightshare} of the flights, San Francisco had \val{dest.sfo.share} of its \val{dest.sfo.n} flights arrive late (Figure~\ref{fig:dest}). The next highest was Austin at \val{dest.aus.share}; the lowest was Los Angeles at \val{dest.lax.share}. I expected the short California routes to be the most reliable. They are not: Sacramento (\val{dest.smf.share}) and San Jose (\val{dest.sjc.share}) are a little above the overall \val{q1.late.share}. Still, for a trip to the Bay Area, San Jose and Oakland (\val{dest.oak.share}) were late far less often than San Francisco.
+
+Distance by itself tells almost nothing. The correlation between the distance of a flight and its arrival delay is \val{q8.r.delay}, and with arriving late \val{q8.r.late}.
+
+\fig{fig07_late_share_by_destination.pdf}{Share of flights arriving late, for the 15 busiest destinations. \src; arrived flights departing SAN, Oct 2025 to Sep 2026.}{fig:dest}
+
+\subsection{Does a flight's record last month carry over to this month?}
+
+Yes, and this is the most useful thing a manager can look up. For flights whose late share in the month before was under 10\%, \val{prev.b1.share} arrived late (\val{prev.b1.n} flights). For flights whose late share the month before was 50\% or more, \val{prev.b6.share} arrived late (\val{prev.b6.n} flights). The share rises step by step in between. Counting each flight once per month, the correlation between last month's late share and this month's is \val{q9.fm.r} across \val{q9.fm.n} flight-months with at least five trips in both months (Figure~\ref{fig:prev}): a flight that was 10 percentage points worse last month was about \val{q9.fm.slope10} points worse this month. For a single trip the relation is weaker, a correlation of \val{q9.r.late} with arriving late, because any one day adds its own luck.
+
+\fig{fig09_last_month_vs_this_month.pdf}{Late share of the same flight last month and this month. Each dot is one flight (airline, flight number and destination) in one month. \src; \val{q9.fm.n} flight-months with five or more trips in both months, departing SAN, Oct 2025 to Sep 2026.}{fig:prev}
+
+\subsection{Does the time-of-day pattern hold for every airline and in every month?}
+\label{sec:within}
+
+It holds in every month but not for every airline. Southwest and Frontier account for most of it (Figure~\ref{fig:houairline}). Before noon \val{ba.southwest.before} of Southwest's flights were late; from noon on, \val{ba.southwest.after}, a gap of \val{ba.southwest.gap} percentage points. Frontier's gap is \val{ba.frontier.gap} points. For SkyWest, Alaska, United, Delta and American the gap is between \val{ba.others.gap.min} and \val{ba.others.gap.max} points. Delta never passed \val{q10.delta.max} in any hour. JetBlue runs the other way (\val{ba.jetblue.before} before noon, \val{ba.jetblue.after} after), on few flights. So ``avoid afternoon flights'' is mostly a statement about two airlines.
+
+Across months, evening flights were late more often than morning flights in all \val{q11.months.evening.higher} months (Figure~\ref{fig:heat}). The gap was smallest in \val{q11.gap.min.label} (\val{q11.gap.min} points) and largest in \val{q11.gap.max.label} (\val{q11.gap.max} points), when \val{bm.aug26.evening} of evening flights were late against \val{bm.aug26.morning} of morning flights. Each cell of the figure holds at least \val{q11.mincell} flights.
+
+\fig{fig10_hour_within_airline.pdf}{Share of flights arriving late by hour of scheduled departure, for each airline. Hours with fewer than 30 flights are not drawn. \src; arrived flights departing SAN, Oct 2025 to Sep 2026.}{fig:houairline}
+
+\fig{fig11_late_share_month_by_hour.pdf}{Share of flights arriving late, by month and hour of scheduled departure. \src; \val{n.arrived} arrived flights departing SAN in \val{q11.cells} month-by-hour cells, Oct 2025 to Sep 2026.}{fig:heat}
+
+\subsection{What is missing or unusual?}
+\label{sec:missing}
+
+\textbf{Cancelled and diverted flights.} \val{share.cancelled} of scheduled flights were cancelled and \val{share.diverted} were diverted. Cancellations were highest in \val{q12.canc.top1.label} (\val{q12.canc.top1.share}) and \val{q12.canc.top2.label} (\val{q12.canc.top2.share}). A cancellation is worse for a traveler than a delay, and it is not counted in any late share in this report.
+
+\textbf{Flights without a prior-month record.} The \val{n.norecord} arrived flights with no record were late more often (\val{q12.norec.share}) than the \val{n.model} with one (\val{q12.rec.share}). The record covers \val{cov.southwest} of Southwest's flights and between \val{cov.others.min} and \val{cov.others.max} of each other airline's. For Southwest the coverage swings from month to month: in \val{cov.wn.months.under20} of the 12 months under 20\% of its flights have a record (in August 2026, \val{cov.wn.aug.n} of \val{cov.wn.aug.all}), while the other airlines together stay between \val{cov.others.month.min} and \val{cov.others.month.max} in every month. The likely reason is that Southwest's flight numbers changed between those months; I have not checked that against its schedules. The models in Section~\ref{sec:models} therefore see less of Southwest than its share of flights.
+
+\textbf{Extreme delays.} Without the top 1\% of delays the mean delay falls from \val{q1.mean} to \val{top1.mean.without} minutes. Late shares are not affected, since an extreme delay counts once, like any other late flight.
+
+\subsection{The correlation matrix}
+
+Table~\ref{tab:cor} and Figure~\ref{fig:cor} show the correlations among the numeric variables on the \val{n.model} flights the models use. Three things matter. First, among the variables known at booking, the same flight's late share last month has the strongest correlation with both targets: \val{cor.late.prev} with arriving late and \val{cor.delay.prev} with the minutes of delay. The departure hour comes next (\val{cor.late.hour} and \val{cor.delay.hour}). These are weak to moderate, which sets a ceiling on what the models can do. Second, some variables repeat each other: distance and scheduled flight time (\val{cor.dist.time}), and the two versions of last month's record (\val{cor.prev.prevmean}). Using both of a pair would add nothing. Third, the departure delay has a correlation of \val{cor.delay.dep} with the arrival delay, but it is known only after the plane leaves, so it can never be used at booking. Airline, month and day of the week are categories and are not in the matrix; the sections above describe them.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Correlation matrix (Pearson) on the \val{n.model} arrived flights with a prior-month record. Column numbers refer to the numbered rows. Rows 4 to 6 describe the same flight in the previous month. *Known only after departure, so never a predictor.}
+\label{tab:cor}
+\input{generated/tab_correlation}
+\end{table}
+
+\fig{fig12_correlation_heatmap.pdf}{The same correlation matrix as a heat map. \src; \val{n.model} arrived flights departing SAN with a prior-month record, Oct 2025 to Sep 2026.}{fig:cor}
