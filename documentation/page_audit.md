@@ -89,3 +89,17 @@ Controls that cannot be reached with the Tab key: 0.
 - **Charts wider than their panels** in the first build (the small panels of Figure 8, at every width). Fixed before this audit; the overflow counts above are after the fix.
 - **Labels running into other marks**: value labels crossing the dashed "all flights" line in Figures 4 and 6, and the "mean predicted" label over the panel title of Figure 12 at phone width. Fixed.
 - Figure 11 shows a sample, not all 65,812 flights. Its caption says so, and the wrangling log records how the sample was drawn.
+
+## The published page (Prompt 11.6), checked 2026-12-17
+Address: https://maxim-golubev.github.io/buan314-370-project-golubev/ (GitHub Pages, main branch, `docs` folder).
+
+- Same version: the published file and `docs/index.html` in the repository are byte for byte the same (253,109 bytes, same SHA-256 checksum), so the checks above apply to the published page as they stand.
+- Links on the page, 3 of 3 working:
+
+| Link | Result |
+|---|---|
+| https://github.com/maxim-golubev/buan314-370-project-golubev | working |
+| https://github.com/maxim-golubev/buan314-370-project-golubev/blob/main/documentation/prompt_log.md | working |
+| https://github.com/maxim-golubev/buan314-370-project-golubev/blob/main/report/static_report.pdf | working |
+
+This section is written by hand after publishing; it is not produced by a script. Check it again if `docs/index.html` changes.

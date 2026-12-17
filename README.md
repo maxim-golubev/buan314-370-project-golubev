@@ -1,13 +1,15 @@
 # Late Arrivals on Flights Departing San Diego (SAN), Oct 2025 – Sep 2026
 **Maxim Golubev** · BUAN 314 Descriptive Analytics & Data Management · Dr. Steven Levkoff · University of San Diego, Fall 2026
 
+**Interactive report:** https://maxim-golubev.github.io/buan314-370-project-golubev/
+
 A research proposal and first-pass analysis for a corporate travel manager deciding which flights out of San Diego employees should book: how often and by how much flights arrive late, and two linear models that estimate lateness at the moment of booking. Data: U.S. Bureau of Transportation Statistics, Reporting Carrier On-Time Performance.
 
 ## Deliverables
 | Deliverable | Where |
 |---|---|
 | Static report (PDF, typeset in LaTeX and compiled in Overleaf) | [`report/static_report.pdf`](report/static_report.pdf); LaTeX source in [`report/static/`](report/static/) |
-| Interactive report (one HTML file) | [`docs/index.html`](docs/index.html); public address once GitHub Pages is switched on: https://maxim-golubev.github.io/buan314-370-project-golubev/ |
+| Interactive report (one HTML file) | https://maxim-golubev.github.io/buan314-370-project-golubev/ (GitHub Pages); source: [`docs/index.html`](docs/index.html) |
 | Slides (PDF) | [`presentation/slides.pdf`](presentation/slides.pdf) |
 | Recorded presentation | Not required: the instructor waived the recording (course announcement, December 9, 2026) |
 | Replication package | This repository: see "How to reproduce" |

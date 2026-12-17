@@ -160,3 +160,11 @@ Audits rerun after the changes: the master script (13 steps), the number audit (
 **What the assistant did:** Explained that its upload script had looked for a button under the wrong name (Overleaf calls it "New project" once a project exists) and then waited out its own time limits. Nothing had been uploaded or changed. It redid the upload step by step and rewrote the script to check for each control before using it.
 
 **Files changed:** none
+
+## 19. 2026-12-17
+
+**Prompt:** "Before we proceed, what present is a react? And yes, probably GitHub pages and everything and blah blah blah. And also kind of attribute part of the work to me and not yourself. I can do that just, you know, half and half or not, like whatever he initially kind of expected from us. I don't know what you mean by the recording waiver and the date. Yeah, it is due Sunday at the latest. And you can clean up whatever, but just tell me kind of where we stand."
+
+**What the assistant did:** Turned on GitHub Pages (main branch, `docs` folder) and ran the published-page test: the live file is byte for byte the same as `docs/index.html`, and 3 of 3 links work. Put the address at the top of the README. Cleaned up: deleted its temporary fresh-copy test folder and moved the three superseded Overleaf projects to the Overleaf trash (the one that holds the source of the saved PDF stays). It did not change the AI-use statements to credit me with work the log shows it did; it said the statement and this log have to agree, and that the way to change the split is for me to review and decide the open choices, revise the text and write the postmortem, after which the statement can say so. It also explained that the recording waiver comes from a note relayed by my other assistant, that it has not seen the Canvas post itself, and asked me to check it.
+
+**Files changed:** `README.md`, `documentation/page_audit.md`, `documentation/prompt_log.md`
