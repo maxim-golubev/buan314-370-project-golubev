@@ -36,7 +36,7 @@ You need R (version 4.6.1 was used) and an internet connection for the first run
 2. Run `Rscript install_packages.R`. It installs the package versions listed in `documentation/software_versions.csv` (`tidyverse`, `digest`, `jsonlite`, `scales`).
 3. Run `Rscript run_all.R`.
 
-The master script runs the thirteen numbered scripts in order, each in a fresh R session, and prints each step as it finishes. It rebuilds the processed data, every table and figure, the generated documents, the tables and numbers of the LaTeX report, the data inside the interactive report and the numbers on the slides. **Run time:** about one minute on a laptop once the BTS files are there; the first run also downloads about 390 MB. Versions used: [`documentation/software_versions.txt`](documentation/software_versions.txt). Result of a run on a fresh copy of the repository: [`documentation/fresh_copy_test.md`](documentation/fresh_copy_test.md).
+The master script runs the thirteen numbered scripts in order, each in a fresh R session, and prints each step as it finishes. It rebuilds the processed data, every table and figure, the generated documents, the tables and numbers of the LaTeX report, the data inside the interactive report and the numbers on the slides. **Run time:** about one minute on a laptop once the BTS files are there; the first run also downloads about 390 MB, which took 8 more minutes in the fresh-copy test. Versions used: [`documentation/software_versions.txt`](documentation/software_versions.txt). Result of a run on a fresh copy of the repository: [`documentation/fresh_copy_test.md`](documentation/fresh_copy_test.md).
 
 ## Folders
 | Folder | What is in it |
