@@ -14,7 +14,7 @@ _Run 2026-12-17 by Claude Code at my request (prompt log, entry 14)._
 |---|---|
 | `01_download.R` (downloaded all 13 BTS files, about 390 MB, and checked every checksum) | 492 |
 | `02_extract_san.R` | 41 |
-| `03_audit.R` to `13_slides.R` (eleven scripts) | 21 |
+| `03_audit.R` to `13_slides.R` (eleven scripts) | 20 |
 | **All 13 steps** | **552 (9.2 minutes)** |
 
 All 13 checksums matched the ones recorded on 2026-11-30, so BTS had not changed the files. All 18 validation tests passed.
@@ -35,7 +35,7 @@ All 13 checksums matched the ones recorded on 2026-11-30, so BTS had not changed
 Every one of these files has a modification time later than the start of the run, so each was rewritten by the run and not just left as it came from GitHub.
 
 Two kinds of file cannot be identical byte for byte, and were compared like this:
-- **PDF figures** (26 files) carry the time they were made. They were compared after removing the creation and modification dates, and match.
+- **PDF figures** (25 files) carry the time they were made. They were compared after removing the creation and modification dates, and match.
 - **`output/tables/download_record.csv`** carries the time of the check and whether each file was downloaded or already present. The file names, sizes, checksums and check results were compared, and match.
 
 Not compared, because the master script does not write them: the documents written by hand (proposal, provenance, exploration plan, model plan and interpretation, interactive plan, page audit, prompt log, postmortem files), `presentation/slides_source.html`, and `presentation/slides.pdf`, which is printed from `slides.html` in a browser.
