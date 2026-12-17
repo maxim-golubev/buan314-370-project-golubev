@@ -93,7 +93,7 @@ Controls that cannot be reached with the Tab key: 0.
 ## The published page (Prompt 11.6), checked 2026-12-17
 Address: https://maxim-golubev.github.io/buan314-370-project-golubev/ (GitHub Pages, main branch, `docs` folder).
 
-- Same version: the published file and `docs/index.html` in the repository are byte for byte the same (253,109 bytes, same SHA-256 checksum), so the checks above apply to the published page as they stand.
+- Same version: the published file and `docs/index.html` in the repository are byte for byte the same (253,542 bytes, same SHA-256 checksum; rechecked after the last change to the page), so the checks above apply to the published page as they stand.
 - Links on the page, 3 of 3 working:
 
 | Link | Result |
