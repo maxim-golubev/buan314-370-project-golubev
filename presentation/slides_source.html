@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which Flights Out of San Diego Arrive Late? Slides</title>
+<!-- Source of the slides. scripts/13_slides.R fills in every number key (written in double braces) from output/tables/10_report_numbers.csv and writes slides.html.
+     To make the PDF: open slides.html in a browser and print to PDF (landscape pages are set below). The figures are the files in output/figures. -->
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; color: #191919; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.slide { width: 13.333in; height: 7.5in; padding: 0.5in 0.7in 0.45in; page-break-after: always; break-after: page; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+h1 { font-size: 34pt; line-height: 1.15; margin: 0 0 0.12in; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 27pt; line-height: 1.18; margin: 0 0 0.1in; font-weight: 700; letter-spacing: -0.01em; }
+.kicker { font-size: 12pt; letter-spacing: 0.08em; text-transform: uppercase; color: #257de0; margin: 0 0 0.08in; font-weight: 600; }
+p, li { font-size: 19pt; line-height: 1.35; margin: 0 0 0.14in; }
+ul { margin: 0.1in 0 0; padding-left: 0.3in; }
+.sub { color: #666; font-size: 16pt; }
+.body { flex: 1; display: flex; gap: 0.4in; align-items: center; min-height: 0; }
+.body.top { align-items: flex-start; }
+.figure { flex: 1.9; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.figure img { max-width: 100%; max-height: 5.2in; object-fit: contain; border: 1px solid #e7e7e7; }
+.side { flex: 1; min-width: 0; }
+.side p { font-size: 17pt; }
+.side p.big { font-size: 40pt; margin-top: 0.12in; }
+.side p.cap { font-size: 14pt; }
+.big { font-size: 40pt; font-weight: 700; line-height: 1.05; color: #257de0; margin: 0; }
+.big.o { color: #f47230; }
+.cap { font-size: 13pt; color: #666; margin: 0.02in 0 0.2in; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25in; margin-top: 0.25in; width: 100%; }
+.tile { background: #f6f7f9; border-radius: 10px; padding: 0.22in 0.25in; }
+.foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.2in; font-size: 9.5pt; color: #888; display: flex; justify-content: space-between; }
+table { border-collapse: collapse; font-size: 17pt; width: 100%; margin-top: 0.15in; }
+th, td { text-align: right; padding: 0.1in 0.14in; border-bottom: 1px solid #e0e0e0; }
+th:first-child, td:first-child { text-align: left; }
+th { color: #666; font-weight: 600; font-size: 14pt; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4in; width: 100%; margin-top: 0.35in; }
+.card { border-top: 4px solid #257de0; padding-top: 0.14in; }
+.card h3 { font-size: 21pt; line-height: 1.2; margin: 0 0 0.12in; }
+.card p { font-size: 18pt; line-height: 1.35; }
+.fill { border: 2px dashed #c2c2c2; border-radius: 8px; padding: 0.16in 0.2in; color: #888; font-size: 16pt; line-height: 1.35; min-height: 1.6in; }
+.title { justify-content: center; }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <p class="kicker">BUAN 314 · Final project · Fall 2026</p>
+  <h1>Which flights out of San Diego arrive late?</h1>
+  <p class="sub">Late arrivals on flights departing San Diego International Airport, October 2025 to September 2026</p>
+  <p style="margin-top:0.5in">Maxim Golubev</p>
+  <p class="sub">Descriptive Analytics and Data Management · Dr. Steven Levkoff · University of San Diego</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">The decision</p>
+  <h2>A travel manager decides which flights employees may book</h2>
+  <div class="body top"><ul>
+    <li>A late arrival costs working hours; for a meeting with a fixed start it can cost the trip.</li>
+    <li>The manager cannot control the airlines, only the choice of airline, hour and day.</li>
+    <li>So: which flights out of San Diego are likely to arrive late, and by how much?</li>
+  </ul></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Three problem statements</p>
+  <h2>This project describes and predicts; prescribing a rule comes next</h2>
+  <div class="body top"><div class="cols3">
+    <div class="card"><h3>Descriptive</h3><p>How often, and by how many minutes, did flights from SAN arrive late, by airline, hour, day, month and destination?</p></div>
+    <div class="card"><h3>Predictive</h3><p>From what is known at booking, predict the arrival delay in minutes and whether the flight arrives 15+ minutes late.</p></div>
+    <div class="card" style="border-top-color:#9c9c9c"><h3>Prescriptive</h3><p>Which booking rule loses the fewest employee-hours without breaking the travel budget? Needs fares: later work.</p></div>
+  </div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The data</p>
+  <h2>Every scheduled flight from San Diego for a year, as the airlines reported it</h2>
+  <div class="body top" style="flex-direction:column">
+    <p class="sub">U.S. Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. One row is one scheduled flight.</p>
+    <div class="tiles">
+      <div class="tile"><p class="big">{{n.sched}}</p><p class="cap">scheduled flights, {{n.airlines}} airlines, {{n.dest}} destinations</p></div>
+      <div class="tile"><p class="big">{{n.arrived}}</p><p class="cap">arrived at their destination</p></div>
+      <div class="tile"><p class="big">{{n.cancelled}}</p><p class="cap">cancelled; {{n.diverted}} diverted</p></div>
+      <div class="tile"><p class="big">{{n.files}}</p><p class="cap">monthly files, each checked against a recorded checksum</p></div>
+    </div>
+    <p class="sub" style="margin-top:0.3in">Left out: airlines that do not report, international flights, fares, passengers.</p>
+  </div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Preparing the data</p>
+  <h2>Three decisions shaped every number that follows</h2>
+  <div class="body top"><div class="cols3">
+    <div class="card"><h3>Cancelled and diverted flights are described, not scored</h3><p>They have no arrival delay. Lateness rests on the {{n.arrived}} flights that arrived.</p></div>
+    <div class="card"><h3>Extreme delays are kept</h3><p>The longest was {{q1.max}} minutes. The top 1% of flights carry {{top1.minutes.share}} of all late minutes.</p></div>
+    <div class="card"><h3>Each flight gets its record from the month before</h3><p>Available for {{share.model}} of arrived flights; left missing for the rest, never filled in.</p></div>
+  </div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Finding 1</p>
+  <h2>One flight in four arrived late, but the typical flight arrived early</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig01_delay_distribution.png" alt="Histogram of arrival delay"></div>
+    <div class="side"><p class="big o">{{q1.late.share}}</p><p class="cap">arrived 15+ minutes late</p><p class="big">{{q1.median}} min</p><p class="cap">median arrival delay</p><p class="big">{{q1.p99}} min</p><p class="cap">or more for the worst 1 in 100</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Finding 2</p>
+  <h2>The departure hour matters most: {{blk.morning.share}} late in the morning, {{blk.evening.share}} in the evening</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig03_late_share_by_hour.png" alt="Late share by departure hour"></div>
+    <div class="side"><p class="big">{{hr.low.share}}</p><p class="cap">late in the {{hr.low.label}} hour, the best of the day</p><p class="big o">{{hr.peak.share}}</p><p class="cap">late in the {{hr.peak.label}} hour, the worst</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Why the day gets worse</p>
+  <h2>Delays are handed from one flight to the next</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig02_causes_by_time_of_day.png" alt="Reported cause of delay by time of day"></div>
+    <div class="side"><p>Share of late minutes blamed on a late-arriving aircraft:</p><p class="big">{{q2.la.morning}}</p><p class="cap">in the morning</p><p class="big o">{{q2.la.evening}}</p><p class="cap">in the evening</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Finding 3</p>
+  <h2>The afternoon problem is mostly Southwest and Frontier</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig10_hour_within_airline.png" alt="Late share by hour within each airline"></div>
+    <div class="side"><p>Southwest, before noon and after:</p><p class="big">{{ba.southwest.before}}</p><p class="big o">{{ba.southwest.after}}</p><p class="cap">Delta never passed {{q10.delta.max}} in any hour</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Finding 4</p>
+  <h2>Bad days carry much of the risk, and they cannot be booked around</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig05_daily_late_share_by_month.png" alt="Daily late share by month"></div>
+    <div class="side"><p class="big o">{{q5.days40}}</p><p class="cap">of {{n.days}} days had over 40% of flights late</p><p class="big">{{q5.worstday.share}}</p><p class="cap">late on the worst day, {{q5.worstday.date}}</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Finding 5</p>
+  <h2>San Francisco stands apart; Oakland and San Jose do not</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig07_late_share_by_destination.png" alt="Late share for the 15 busiest destinations"></div>
+    <div class="side"><p class="big o">{{dest.sfo.share}}</p><p class="cap">of flights to San Francisco late</p><p class="big">{{dest.oak.share}}</p><p class="cap">to Oakland</p><p class="big">{{dest.sjc.share}}</p><p class="cap">to San Jose</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>11</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Finding 6</p>
+  <h2>A flight that was often late last month is often late again</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig09_last_month_vs_this_month.png" alt="Late share last month against this month"></div>
+    <div class="side"><p>Late this month, by last month's record:</p><p class="big">{{prev.b1.share}}</p><p class="cap">when under 10% were late last month</p><p class="big o">{{prev.b6.share}}</p><p class="cap">when 50% or more were</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>12</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Before modeling</p>
+  <h2>Nothing known at booking is strongly related to lateness</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig12_correlation_heatmap.png" alt="Correlation matrix heat map"></div>
+    <div class="side"><p>Strongest booking-time correlation with arriving late:</p><p class="big">{{cor.late.prev}}</p><p class="cap">the same flight's late share last month</p><p class="big">{{cor.late.hour}}</p><p class="cap">departure hour</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>13</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Model 1 · regression problem</p>
+  <h2>The minutes of delay of a single flight cannot be predicted at booking</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig13_model1_predicted_vs_actual.png" alt="Model 1 predicted against actual arrival delay"></div>
+    <div class="side"><p class="big">{{m1.r2}}</p><p class="cap">R-squared, on {{n.model}} flights</p><p class="big">{{m1.rmse}} min</p><p class="cap">typical error; the delays themselves vary by {{m1.sd}}</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>14</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Model 2 · classification problem</p>
+  <h2>The yes-or-no model is a weak classifier but a usable risk score</h2>
+  <div class="body"><div class="figure"><img src="../output/figures/fig15_model2_predicted_probability.png" alt="Model 2 predicted probability by outcome"></div>
+    <div class="side"><p class="big">{{m2.acc}}</p><p class="cap">classified correctly; always guessing "not late" gets {{m2.base}}</p><p class="big o">{{band8.actual}}</p><p class="cap">late among flights rated 0.6 or more; {{band3.actual}} among those rated 0.1 to 0.2</p></div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>15</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The models at work</p>
+  <h2>Three bookings: one safe, one risky, one ordinary</h2>
+  <div class="body top"><table>
+    <thead><tr><th>Booking</th><th>Predicted delay</th><th>Predicted probability of arriving late</th></tr></thead>
+    <tbody>
+      <tr><td>A. Delta, morning, Tuesday in February, {{sc.a.prev}} late last month</td><td>{{sc.a.delay}} min</td><td>{{sc.a.prob}}</td></tr>
+      <tr><td>B. Southwest, evening, Friday in July, {{sc.b.prev}} late last month</td><td>{{sc.b.delay}} min</td><td>{{sc.b.prob}}</td></tr>
+      <tr><td>C. United, afternoon, Wednesday in March, {{sc.c.prev}} late last month</td><td>{{sc.c.delay}} min</td><td>{{sc.c.prob}}</td></tr>
+    </tbody></table></div>
+  <p class="sub">A probability below 0 can happen in a linear probability model: {{m2.below0}} of {{n.model}} predictions. Read it as "very low".</p>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>16</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Live look</p>
+  <h2>The interactive report answers "how did flights like this one do?"</h2>
+  <div class="body top"><ul>
+    <li>Explorer: pick an airline and a time of day; see the late share month by month against all flights.</li>
+    <li>Calculator: pick a booking; see both models' predictions with the arithmetic.</li>
+    <li>maxim-golubev.github.io/buan314-370-project-golubev</li>
+  </ul></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>17</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Recommendation</p>
+  <h2>For time-critical trips: fly before 10 AM and check last month's record</h2>
+  <div class="body top"><ul>
+    <li>Book a departure before 10 AM where one exists: {{blk.morning.share}} late, against {{blk.evening.share}} in the evening.</li>
+    <li>Treat Southwest and Frontier after noon as high risk ({{ba.southwest.after}} and {{ba.frontier.after}} late).</li>
+    <li>Skip flights that were late 30% or more last month: {{prev.30plus.share}} late, against {{prev.under30.share}} for the rest.</li>
+  </ul></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>18</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Limitations</p>
+  <h2>These are patterns from one year at one airport, not causes</h2>
+  <div class="body top"><ul>
+    <li>The models were judged on the flights they were fitted to, and leave out {{n.norecord}} flights with no record.</li>
+    <li>Southwest has a record for only {{cov.southwest}} of its flights, so the models see less of it.</li>
+    <li>Last month's record is not fully known for a ticket bought weeks ahead.</li>
+  </ul></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>19</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Next steps</p>
+  <h2>Test the predictions on unseen months, then add fares to choose a rule</h2>
+  <div class="body top"><ul>
+    <li>Fit on earlier months, test on later ones; use a method made for yes-or-no outcomes (BUAN 381).</li>
+    <li>Rebuild the main predictor from a month that is known at booking, with a route-level fallback.</li>
+    <li>Add fares and the company's own trips to answer the prescriptive question.</li>
+  </ul></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>20</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Postmortem</p>
+  <h2>Working with an AI assistant: where it helped and where it fell short</h2>
+  <div class="body top"><div class="cols3">
+    <div class="card"><h3>A strong partner</h3><div class="fill">To fill in from my postmortem: the task, and the moment in the prompt log that shows it.</div></div>
+    <div class="card" style="border-top-color:#f47230"><h3>Left more to be desired</h3><div class="fill">To fill in from my postmortem: the task, and the moment in the prompt log that shows it.</div></div>
+    <div class="card" style="border-top-color:#9c9c9c"><h3>What I would do differently</h3><div class="fill">To fill in from my postmortem.</div></div>
+  </div></div>
+  <div class="foot"><span>Which flights out of San Diego arrive late?</span><span>21</span></div>
+</section>
+
+</body>
+</html>

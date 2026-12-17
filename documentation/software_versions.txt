@@ -1,0 +1,20 @@
+Software versions used for this project
+Written by scripts/12_versions.R. To reinstall these versions: Rscript install_packages.R
+
+R version: 4.6.1
+Platform:  aarch64-apple-darwin23
+
+package      version    loaded by
+digest       0.6.39     a script
+dplyr        1.2.1      library(tidyverse)
+forcats      1.0.1      library(tidyverse)
+ggplot2      4.0.3      library(tidyverse)
+jsonlite     2.0.0      a script
+lubridate    1.9.5      library(tidyverse)
+purrr        1.2.2      library(tidyverse)
+readr        2.2.0      library(tidyverse)
+scales       1.4.0      a script
+stringr      1.6.0      library(tidyverse)
+tibble       3.3.1      library(tidyverse)
+tidyr        1.3.2      library(tidyverse)
+tidyverse    2.0.0      a script
