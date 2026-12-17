@@ -1,0 +1,25 @@
+view,what,value_in_page_data,value_in_output_tables,table
+Figure 1,flights in all bins plus the two off-scale counts,100627,100627,07_q01_delay_summary.csv
+Figure 1,"flights in bins at 15 minutes or more, plus those off the scale above",24839,24839,07_q01_delay_summary.csv
+Figure 2,late flights over the five time blocks,24839,24839,07_q01_delay_summary.csv
+Figure 3,flights over the hours,100627,100627,07_q01_delay_summary.csv
+Figure 4,flights over the airlines,100627,100627,07_q01_delay_summary.csv
+Figure 5,days above 40% late,43,43,07_key_numbers.csv
+Figure 5,flights over the days,100627,100627,07_q01_delay_summary.csv
+Figure 6,San Francisco late share,0.4212,0.4212,07_q07_top15_destinations.csv
+Figure 7,flight-months,2969,2969,07_key_numbers.csv
+Figure 7,correlation computed from the rounded page data,0.671,0.671,07_key_numbers.csv
+Figure 8,highest hourly late share for Delta,0.21,0.21,07_q10_hour_by_airline.csv
+Figure 9,flights over the cells,100627,100627,07_q01_delay_summary.csv
+Figure 10,correlation of arriving late with the late share last month,0.29,0.29,07_key_numbers.csv
+Models,"smallest Model 1 prediction, from the estimates",-23.634448723841075,-23.63444872384179,09_model1_fit.csv
+Models,"largest Model 1 prediction, from the estimates",52.1180025326715,52.118002532674694,09_model1_fit.csv
+Models,Model 2 predictions below 0,732,732,09_model2_fit.csv
+Models,flights Model 2 predicts late (0.5 or more),3473,3473,09_model2_fit.csv
+Calculator,"case B, probability from the rounded estimates",0.54,0.54,09_scenarios.csv
+Figure 12,late flights over the bins,15333,15333,09_model2_fit.csv
+Figure 12,all flights over the bins,65812,65812,09_model2_fit.csv
+Explorer,"all airlines, all day, whole year: flights",100627,100627,07_q01_delay_summary.csv
+Explorer,"all airlines, all day, whole year: late flights",24839,24839,07_q01_delay_summary.csv
+Explorer,"Southwest, whole year: flights",39347,39347,07_q04_by_airline.csv
+Explorer,"all airlines, evening, whole year: late flights",4760,4760,07_q03_by_block.csv

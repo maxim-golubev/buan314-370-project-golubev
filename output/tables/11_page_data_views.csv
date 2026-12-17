@@ -1,0 +1,15 @@
+view,records,note
+Figure 1: distribution,48,5-minute bins; flights below -60 and at or above 180 minutes are two counts
+Figure 2: causes by time of day,25,
+Figure 3: by hour,17,
+Figure 4: by airline,9,
+Figure 5: each day,365,"one record per day; box values (whiskers, quartiles, median) per month"
+Figure 6: 15 busiest destinations,15,
+Figure 7: last month against this month,2969,"one record per flight (airline + flight number + destination) and month, 5+ trips in both months"
+Figure 8: hour within airline,123,"hours with fewer than 30 flights for an airline are left out, as in the prototype"
+Figure 9: month by hour,204,
+Figure 10: correlation matrix,121,
+Calculator: the two models,62,"intercept and slopes of both models, rounded to 4 and 5 decimals"
+Figure 11: Model 1 predicted against actual,4045,"SAMPLE: 4,000 model rows drawn at random (seed 314) plus the 50 longest delays, of 65,812"
+Figure 12: Model 2 predicted probability,72,"bins 0.025 wide, for late and not-late flights"
+Explorer: airline by time of day by month,780,"flights, late flights and median delay for every combination; medians computed here, not by the page"

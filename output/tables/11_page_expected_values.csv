@@ -1,0 +1,25 @@
+view,setting,what,expected
+Figure 3,"measure = Share late, 7 PM",share late,36.4%
+Figure 3,"measure = Median delay, 6 AM",median delay,−10 min
+Figure 3,"measure = Mean delay, 1 PM",mean delay,14.0 min
+Figure 5,highlight = Friday,days highlighted,52
+Figure 5,highlight = Tuesday,days highlighted,52
+Figure 5,dot for 2025-11-09,share late and flights,68.7% of 252
+Figure 7,only Southwest,flight-months and correlation,874 flight-months; correlation 0.75
+Figure 7,only Delta,flight-months and correlation,319 flight-months; correlation 0.33
+Figure 7,only Alaska,flight-months and correlation,463 flight-months; correlation 0.42
+Figure 8,"hour = 7 PM, Southwest",readout,"7 PM: 42.1% of 2,555"
+Figure 8,"hour = 6 AM, Delta",readout,"6 AM: 8.4% of 1,448"
+Figure 8,"hour = 1 PM, United",readout,1 PM: 29.0% of 734
+Figure 9,"cell Aug 2026, 7 PM",share late and flights,54.2% of 465
+Figure 9,"cell Feb 2026, 6 AM",share late and flights,6.2% of 613
+Figure 9,"cell Nov 2025, 12 PM",share late and flights,26.9% of 591
+Explorer,All airlines + All day,flights; share late; median delay; against all flights,"100,627 flights; 24.7% late; median −5 min; same"
+Explorer,Southwest + Afternoon (2-5 PM),flights; share late; median delay; against all flights,"8,931 flights; 42.7% late; median 9 min; +18.0 pts"
+Explorer,Delta + Morning (6-9 AM),flights; share late; median delay; against all flights,"2,935 flights; 10.0% late; median −9 min; −14.7 pts"
+Explorer,JetBlue + Night (9-10 PM),flights; share late; median delay; against all flights,277 flights; 9.7% late; median −19 min; −14.9 pts
+Explorer,Frontier + Evening (6-8 PM),flights; share late; median delay; against all flights,316 flights; 57.0% late; median 22.5 min; +32.3 pts
+Explorer,JetBlue + Morning (6-9 AM),message,no flights
+Calculator,case A,predicted delay; predicted probability,13.9 min early; −0.01
+Calculator,case B,predicted delay; predicted probability,30.2 min late; 0.54
+Calculator,case C,predicted delay; predicted probability,11.5 min late; 0.26
